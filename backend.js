@@ -5,7 +5,9 @@
 const FBX = {ok:false, cfg:null, auth:null, db:null, me:null};
 const FBX_DOMAIN = 'siduk.app';
 const FBX_BLN = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
-const FBX_MUTASI = {addPend:1,delPend:1,setSk:1,addMutasi:1,addAduan:1,reply:1,addDusun:1,renDusun:1,delDusun:1,addPetugas:1,resetPin:1,setLogo:1,delPetugas:1,addBantuan:1,delBantuan:1,addPeristiwa:1};
+const FBX_MUTASI = {addPend:1,delPend:1,setSk:1,addMutasi:1,addAduan:1,reply:1,addDusun:1,renDusun:1,delDusun:1,addPetugas:1,resetPin:1,setLogo:1,delPetugas:1,addBantuan:1,delBantuan:1,addPeristiwa:1,addLampiran:1,delLampiran:1};
+const FBX_LAMP_TIPE = ['image/jpeg','application/pdf','application/msword','application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+const FBX_LAMP_MAKS = 880000; // karakter base64, di bawah batas 1 MiB per dokumen Firestore
 const FBX_BANTUAN_STD = ['PKH','BPNT','PBI-JKN','BLT Desa','PIP']; // isi awal, hanya sekali saat admin pertama kali membuka aplikasi
 
 (function fbxInit(){
@@ -515,6 +517,43 @@ const FBX_AKSI = {
     await db.collection('peristiwa').doc(String(row.id)).set(row);
     await fbTouch();
     await fbRekapAt([row]);
+    return {};
+  },
+
+  lampiran: async d => {
+    const ref = FBX.db.collection('pengaduan').doc(String(d.id || '')), s = await ref.get();
+    if(!s.exists || !fbOwn(s.data())) throw new Error('Pengaduan tidak ditemukan');
+    const q = await ref.collection('lampiran').orderBy('dibuat').get();
+    return {lampiran: fbDocs(q)};
+  },
+
+  addLampiran: async d => {
+    const ref = FBX.db.collection('pengaduan').doc(String(d.id || '')), s = await ref.get();
+    if(!s.exists || !fbOwn(s.data())) throw new Error('Pengaduan tidak ditemukan');
+    const row = fbClean(d.row || {});
+    if(!FBX_LAMP_TIPE.includes(row.tipe)) throw new Error('Format tidak didukung: foto, PDF, DOC, atau DOCX');
+    if(!String(row.data || '').startsWith('data:' + row.tipe + ';base64,')) throw new Error('Berkas tidak valid');
+    if(String(row.data).length > FBX_LAMP_MAKS) throw new Error('Berkas terlalu besar');
+    const lid = String(row.id || fbNewId());
+    const b = FBX.db.batch();
+    b.set(ref.collection('lampiran').doc(lid), {
+      nama: String(row.nama || 'berkas').slice(0, 120), tipe: row.tipe, ukuran: Number(row.ukuran) || 0,
+      data: row.data, dibuat: fbStamp(), oleh: FBX.me.akun || FBX.me.nama || ''
+    });
+    b.update(ref, {jumlahLampiran: firebase.firestore.FieldValue.increment(1)});
+    await b.commit();
+    return {};
+  },
+
+  delLampiran: async d => {
+    const ref = FBX.db.collection('pengaduan').doc(String(d.id || '')), s = await ref.get();
+    if(!s.exists || !fbOwn(s.data())) throw new Error('Pengaduan tidak ditemukan');
+    const lref = ref.collection('lampiran').doc(String(d.lid || '')), ls = await lref.get();
+    if(!ls.exists) return {};
+    const b = FBX.db.batch();
+    b.delete(lref);
+    b.update(ref, {jumlahLampiran: firebase.firestore.FieldValue.increment(-1)});
+    await b.commit();
     return {};
   },
 

@@ -173,7 +173,7 @@ details{margin-top:14px;font-size:13px;color:var(--mu)}summary{cursor:pointer}
  .tw{overflow:visible!important}
  .print-only{display:block!important;margin-bottom:12px}
 }
-</style></head><body>
+.lampbar{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}.lampgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}.lampitem{border:1px solid var(--bd);border-radius:12px;padding:8px;background:var(--card,#fff)}.lampitem img{width:100%;border-radius:8px;display:block}.lampdoc{height:110px;display:grid;place-items:center;text-align:center;border-radius:8px;background:#f1f5f9;padding:6px}.lampact{display:flex;gap:6px;justify-content:space-between;align-items:center;margin-top:6px}.appfoot{text-align:center;color:rgba(255,255,255,.85);font-size:12px;line-height:1.6;padding:18px 12px 24px;text-shadow:0 1px 2px rgba(0,0,0,.25)}.appfoot b{font-size:13px;letter-spacing:.3px}</style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#06b6d4"/></linearGradient><linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4338ca"/><stop offset="1" stop-color="#a855f7"/></linearGradient><linearGradient id="gW" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f766e"/><stop offset="1" stop-color="#22d3ee"/></linearGradient><linearGradient id="gR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ea580c"/><stop offset="1" stop-color="#fbbf24"/></linearGradient></defs></svg>
 <div id="app"></div><div id="toast" class="toast"></div>
 <script>
@@ -241,6 +241,7 @@ function seed(){
 function load(){let r=null;try{r=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!r)r=seed();['pend','aduan','mutasi','petugas','dusun','bantuan','peristiwa'].forEach(k=>r[k]=r[k]||[]);if(!r.bantuan.length)r.bantuan=BAN.map((n,i)=>({id:'b'+i,nama:n}));return r}
 let D=load(),S=null,T='input',F={q:'',d:'',j:''},LM=1,MJ='Datang';
 const bantuanNames=()=>D.bantuan.map(b=>b.nama);
+let AD_FILES=[],LAMPC={};
 let PV={jenis:'Kelahiran',o:null,oMan:false,p:null,pMan:false};
 const PJ=[['Kelahiran','nLahir'],['Kematian','nWafat'],['Pernikahan','nNikah'],['Perceraian','nCerai']];
 const PIK=j=>(PJ.find(x=>x[0]===j)||[])[1]||'nPeristiwa';
@@ -446,7 +447,7 @@ function login(){
   <button class="big w" id="lb" onclick="doLogin()">Masuk ${ic('arrowIn')}</button>
   <p class="hint" style="margin-top:12px">${URL_()?'Terhubung ke Firebase (Authentication + Firestore).':'Belum terhubung: mode demo. PIN admin demo: admin123. Akun demo RT: rt03 / PIN 1234. Akun demo RW: rw01 / PIN 1234.'}</p>
   <p class="foot">Data tersimpan di Firebase milik desa</p>
- </div></div>`;
+ </div></div><footer class="appfoot"><b>SIDUK Desa</b> · Sistem Informasi Data Penduduk<br>Desa Cikulak Kidul · Kec. Waled · Kab. Cirebon<br><small>Versi 6.1</small></footer>`;
 }
 function pv(){const i=$('#lp');i.type=i.type==='password'?'text':'password'}
 function setUrl(){try{localStorage.setItem('siduk_url',v('su').trim())}catch(e){}toast('Tersimpan');render()}
@@ -547,9 +548,80 @@ function rekapRT(){
  return ringkas(L,M)+grafik(L,M,rw?'rt':null)+`<div class="card"><h2>Rekap ${rw?'per RT':'wilayah'}</h2>${tabelRekap(L,M,'rt')}</div>`;
 }
 function aduanRT(){
- return`<div class="card"><h2>Kirim Pengaduan ke Admin</h2><label>Judul</label><input id="a_j"><label>Isi pengaduan</label><textarea id="a_i" rows="3"></textarea><button class="w" style="margin-top:12px" onclick="addA()">${ic('chat')} Kirim</button></div>${myAd().map(x=>`<div class="card"><div class="kkh"><b>${esc(x.judul)}</b><span class="chip s-${x.status}">${x.status}</span></div><div>${esc(x.isi)}</div><small style="color:var(--mu)">${x.tgl}</small>${x.balas?`<div class="card" style="margin:10px 0 0;background:var(--bg);box-shadow:none"><small style="color:var(--mu)">Balasan admin</small><br>${esc(x.balas)}</div>`:''}</div>`).join('')}`;
+ return`<div class="card"><h2>Kirim Pengaduan ke Admin</h2><label>Judul</label><input id="a_j"><label>Isi pengaduan</label><textarea id="a_i" rows="3"></textarea><label>Foto / dokumen bukti (opsional, maks 5)</label><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="sec sm" onclick="pilihLampAduan()">${ic('plus')} Pilih berkas</button><small id="ad_lamp" style="color:var(--mu)">${AD_FILES.length?AD_FILES.length+' berkas dipilih':'Belum ada berkas'}</small></div><button class="w" style="margin-top:12px" onclick="addA()">${ic('chat')} Kirim</button></div>${myAd().map(x=>`<div class="card"><div class="kkh"><b>${esc(x.judul)}</b><span class="chip s-${x.status}">${x.status}</span></div><div>${esc(x.isi)}</div>${lampBar(x)}<small style="color:var(--mu)">${x.tgl}</small>${x.balas?`<div class="card" style="margin:10px 0 0;background:var(--bg);box-shadow:none"><small style="color:var(--mu)">Balasan admin</small><br>${esc(x.balas)}</div>`:''}</div>`).join('')}`;
 }
-function addA(){if(!v('a_j')||!v('a_i'))return toast('Isi judul dan pengaduan');const a=S.sc,row={id:String(Date.now()),tgl:today(),dusun:a.dusun,rw:a.rw,rt:a.jab==='RW'?'':a.rt,nama:S.nama,judul:v('a_j'),isi:v('a_i'),status:'Baru',balas:''};D.aduan.unshift(row);save();sync('addAduan',{row});render();toast('Pengaduan terkirim')}
+function addA(){if(!v('a_j')||!v('a_i'))return toast('Isi judul dan pengaduan');const a=S.sc,row={id:String(Date.now()),tgl:today(),dusun:a.dusun,rw:a.rw,rt:a.jab==='RW'?'':a.rt,nama:S.nama,judul:v('a_j'),isi:v('a_i'),status:'Baru',balas:'',jumlahLampiran:0};const files=AD_FILES;AD_FILES=[];D.aduan.unshift(row);save();render();
+ if(URL_()&&files.length){api('addAduan',{row}).then(()=>unggahLampiran(row.id,files)).then(n=>{row.jumlahLampiran=n;render();toast('Pengaduan terkirim'+(n?' dengan '+n+' berkas':''))}).catch(e=>toast('Gagal kirim: '+e.message))}
+ else{sync('addAduan',{row});toast('Pengaduan terkirim')}}
+
+/* ===== Lampiran pengaduan (foto/dokumen), disimpan di Firestore setelah diperkecil ===== */
+function pilihBerkas(cb,multi){const i=document.createElement('input');i.type='file';i.accept='image/*,application/pdf,.doc,.docx';i.multiple=!!multi;i.onchange=()=>cb([...(i.files||[])]);i.click()}
+function pilihLampAduan(){pilihBerkas(files=>{if(files.length>5){toast('Maksimal 5 berkas');files=files.slice(0,5)}AD_FILES=files;const el=$('#ad_lamp');if(el)el.textContent=files.length+' berkas dipilih'},true)}
+function kompresGambar(file){
+ return new Promise((res,rej)=>{
+  const url=URL.createObjectURL(file),img=new Image();
+  img.onload=()=>{
+   const sc=Math.min(1,1280/Math.max(img.width,img.height)),w=Math.max(1,Math.round(img.width*sc)),h=Math.max(1,Math.round(img.height*sc));
+   const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,w,h);g.drawImage(img,0,0,w,h);
+   URL.revokeObjectURL(url);let d='';for(const q of [0.72,0.55,0.4]){d=c.toDataURL('image/jpeg',q);if(d.length<=880000)break}
+   res(d)};
+  img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('Gambar tidak bisa dibaca'))};
+  img.src=url;
+ });
+}
+async function siapkanBerkas(f){
+ if(/^image\//.test(f.type)){
+  const d=await kompresGambar(f);
+  if(d.length>880000)throw new Error('Foto terlalu besar, coba foto lain');
+  return{nama:(f.name||'foto').replace(/\.[^.]+$/,'')+'.jpg',tipe:'image/jpeg',ukuran:d.length,data:d};
+ }
+ const ext=((f.name||'').split('.').pop()||'').toLowerCase();
+ const tipe={pdf:'application/pdf',doc:'application/msword',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}[ext];
+ if(!tipe)throw new Error('Format tidak didukung: pakai foto (JPG/PNG), PDF, DOC, atau DOCX');
+ if(f.size>600000)throw new Error('Dokumen maksimal 600 KB');
+ const raw=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(new Error('Berkas tidak bisa dibaca'));r.readAsDataURL(f)});
+ return{nama:f.name,tipe,ukuran:f.size,data:raw.replace(/^data:[^;]*;/,'data:'+tipe+';')};
+}
+async function unggahLampiran(aduanId,files){
+ let n=0;
+ for(const f of files){
+  try{const b=await siapkanBerkas(f);await api('addLampiran',{id:aduanId,row:{id:'L'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),...b}});n++}
+  catch(e){toast(e.message);break}
+ }
+ return n;
+}
+async function tambahLampiran(aduanId){
+ pilihBerkas(async files=>{
+  if(!files.length)return;
+  if(files.length>5){toast('Maksimal 5 berkas sekali unggah');files=files.slice(0,5)}
+  toast('Mengunggah '+files.length+' berkas...');
+  const n=await unggahLampiran(aduanId,files);
+  const a=D.aduan.find(x=>x.id===aduanId);if(a&&n)a.jumlahLampiran=(a.jumlahLampiran||0)+n;
+  delete LAMPC[aduanId];render();if(n)toast(n+' berkas ditambahkan');
+ },true);
+}
+async function bukaLampiran(id){
+ if(LAMPC[id]){delete LAMPC[id];return render()}
+ try{const j=await api('lampiran',{id});LAMPC[id]=j.lampiran||[];render()}catch(e){toast(e.message)}
+}
+async function hapusLampiran(aid,lid){
+ if(!confirm('Hapus berkas ini?'))return;
+ try{
+  await api('delLampiran',{id:aid,lid});
+  LAMPC[aid]=(LAMPC[aid]||[]).filter(x=>x.id!==lid);
+  const a=D.aduan.find(x=>x.id===aid);if(a)a.jumlahLampiran=Math.max(0,(a.jumlahLampiran||1)-1);
+  render();toast('Berkas dihapus');
+ }catch(e){toast(e.message)}
+}
+function lampBar(x){
+ const n=x.jumlahLampiran||0;
+ return`<div class="lampbar"><button class="sec sm" onclick="tambahLampiran('${x.id}')">${ic('plus')} Tambah foto/dokumen</button>${n?`<button class="sec sm" onclick="bukaLampiran('${x.id}')">${ic('eye')} ${LAMPC[x.id]?'Tutup':'Lihat'} lampiran (${n})</button>`:''}</div>${lampHTML(x.id)}`;
+}
+function lampHTML(id){
+ const L=LAMPC[id];if(!L)return'';
+ if(!L.length)return'<p class="empty">Belum ada lampiran</p>';
+ return`<div class="lampgrid">${L.map(x=>`<div class="lampitem">${/^image\//.test(x.tipe)?`<img src="${x.data}" alt="${esc(x.nama)}">`:`<div class="lampdoc">${ic('edit')}<small>${esc(x.nama)}</small></div>`}<div class="lampact"><a class="sec sm" href="${x.data}" download="${esc(x.nama)}" style="text-decoration:none">Unduh</a><button class="dng sm" onclick="hapusLampiran('${id}','${esc(x.id)}')">${ic('trash')}</button></div></div>`).join('')}</div>`;
+}
 
 /* ----- Admin ----- */
 function admin(){
@@ -765,7 +837,7 @@ function hariBelumBalas(x){if(x.status==='Selesai'||x.balas)return 0;const t=new
 function aduanAdmin(){
  const lama=D.aduan.filter(x=>hariBelumBalas(x)>=2).length;
  const banner=lama?`<div class="card" style="border-left:4px solid #dc2626"><b>${lama} pengaduan belum dibalas lebih dari 2 hari</b></div>`:'';
- return banner+D.aduan.map(x=>{const h=hariBelumBalas(x);const tag=h>=2?`<span class="chip" style="background:#fee2e2;color:#991b1b">Belum dibalas ${h} hari</span>`:'';return `<div class="card"><div class="kkh"><b>${esc(x.judul)}</b><span><span class="chip s-${x.status}">${x.status}</span> ${tag}</span></div><small style="color:var(--mu)">${esc(x.nama)} · ${esc(x.dusun)} RW ${esc(x.rw)}/RT ${esc(x.rt)} · ${x.tgl}</small><p>${esc(x.isi)}</p><input id="r${x.id}" placeholder="Tulis balasan" value="${esc(x.balas)}"><div style="margin-top:8px;display:flex;gap:8px"><button class="sm" onclick="rep('${x.id}','Proses')">Proses</button><button class="sm sec" onclick="rep('${x.id}','Selesai')">Selesai</button></div></div>`}).join('')||'<div class="card">Belum ada pengaduan</div>';
+ return banner+D.aduan.map(x=>{const h=hariBelumBalas(x);const tag=h>=2?`<span class="chip" style="background:#fee2e2;color:#991b1b">Belum dibalas ${h} hari</span>`:'';return `<div class="card"><div class="kkh"><b>${esc(x.judul)}</b><span><span class="chip s-${x.status}">${x.status}</span> ${tag}</span></div><small style="color:var(--mu)">${esc(x.nama)} · ${esc(x.dusun)} RW ${esc(x.rw)}/RT ${esc(x.rt)} · ${x.tgl}</small><p>${esc(x.isi)}</p>${lampBar(x)}<input id="r${x.id}" placeholder="Tulis balasan" value="${esc(x.balas)}"><div style="margin-top:8px;display:flex;gap:8px"><button class="sm" onclick="rep('${x.id}','Proses')">Proses</button><button class="sm sec" onclick="rep('${x.id}','Selesai')">Selesai</button></div></div>`}).join('')||'<div class="card">Belum ada pengaduan</div>';
 }
 function rep(id,st){const a=D.aduan.find(x=>x.id===id);a.status=st;a.balas=v('r'+id);save();sync('reply',{id,status:st,balas:a.balas});render();toast('Pengaduan diperbarui')}
 function akunAdmin(){
