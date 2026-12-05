@@ -241,7 +241,7 @@ function seed(){
 function load(){let r=null;try{r=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!r)r=seed();['pend','aduan','mutasi','petugas','dusun','bantuan','peristiwa'].forEach(k=>r[k]=r[k]||[]);if(!r.bantuan.length)r.bantuan=BAN.map((n,i)=>({id:'b'+i,nama:n}));return r}
 let D=load(),S=null,T='input',F={q:'',d:'',j:''},LM=1,MJ='Datang';
 const bantuanNames=()=>D.bantuan.map(b=>b.nama);
-let AD_FILES=[],LAMPC={};
+let AD_FILES=[],LAMPC={},EDIT={tipe:null,id:null};
 let PV={jenis:'Kelahiran',o:null,oMan:false,p:null,pMan:false};
 const PJ=[['Kelahiran','nLahir'],['Kematian','nWafat'],['Pernikahan','nNikah'],['Perceraian','nCerai']];
 const PIK=j=>(PJ.find(x=>x[0]===j)||[])[1]||'nPeristiwa';
@@ -494,7 +494,7 @@ function rt(){
  const sub=`${S.sc.jab==='RW'?'Petugas RW':'Petugas RT'} · ${esc(S.sc.dusun)} · RW ${esc(S.sc.rw)}${S.sc.jab==='RW'?'':' / RT '+esc(S.sc.rt)}`;
  let b;
  if(T==='input')b=`<div class="card">${formPend()}<button class="w" style="margin-top:16px" onclick="addP()">${ic('plus')} Simpan Data Warga</button></div>`;
- else if(T==='warga')b=`<div class="card"><input placeholder="Cari nama / NIK / NKK" value="${esc(F.q)}" oninput="F.q=this.value;$('#lst').innerHTML=lst()"></div><div id="lst">${lst()}</div>`;
+ else if(T==='warga')b=`${editorPend()}<div class="card"><input placeholder="Cari nama / NIK / NKK" value="${esc(F.q)}" oninput="F.q=this.value;$('#lst').innerHTML=lst()"></div><div id="lst">${lst()}</div>`;
  else if(T==='mutasi')b=mutasiRT();
  else if(T==='rekap')b=rekapRT();
  else if(T==='peristiwa')b=peristiwaPage();
@@ -506,7 +506,7 @@ function lst(){
  const q=F.q.toLowerCase(),m=mine().filter(p=>!q||(p.nama+p.nik+p.nkk).toLowerCase().includes(q)),g={};
  m.forEach(p=>(g[p.nkk]=g[p.nkk]||[]).push(p));
  const ks=Object.keys(g);
- return`<div class="sub"><span>${m.length} jiwa</span><span>${ks.length} KK</span></div>`+(ks.map(k=>`<div class="card"><div class="kkh"><b>KK ${esc(k)}</b><span class="chip">${g[k].length} anggota</span></div>${g[k].map(p=>`<div class="mem"><div class="av ${p.jk}">${esc((p.nama||'?')[0])}</div><div style="flex:1;min-width:0"><b>${esc(p.nama)}</b> <span class="chip">${esc(p.hub)}</span><br><small>NIK ${esc(p.nik)} · ${umur(p.tg)} th · ${esc(p.pk)}</small><br>${p.bn.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}<br><select class="mini" onchange="setSk('${p.id}',this.value)">${opt(['Belum Diisi',...SK],p.sk||'Belum Diisi')}</select></div><button class="dng sm" onclick="delP('${p.id}')">Hapus</button></div>`).join('')}</div>`).join('')||'<div class="card empty">Belum ada data warga</div>');
+ return`<div class="sub"><span>${m.length} jiwa</span><span>${ks.length} KK</span></div>`+(ks.map(k=>`<div class="card"><div class="kkh"><b>KK ${esc(k)}</b><span class="chip">${g[k].length} anggota</span></div>${g[k].map(p=>`<div class="mem"><div class="av ${p.jk}">${esc((p.nama||'?')[0])}</div><div style="flex:1;min-width:0"><b>${esc(p.nama)}</b> <span class="chip">${esc(p.hub)}</span><br><small>NIK ${esc(p.nik)} · ${umur(p.tg)} th · ${esc(p.pk)}</small><br>${p.bn.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}<br><select class="mini" onchange="setSk('${p.id}',this.value)">${opt(['Belum Diisi',...SK],p.sk||'Belum Diisi')}</select></div><button class="sec sm" onclick="mulaiEditPend('${p.id}')">${ic('edit')}</button><button class="dng sm" onclick="delP('${p.id}')">Hapus</button></div>`).join('')}</div>`).join('')||'<div class="card empty">Belum ada data warga</div>');
 }
 function addP(){const row=readPend();if(!row)return;if(D.pend.some(p=>p.nik===row.nik))return toast('NIK sudah terdaftar');D.pend.push(row);save();sync('addPend',{row});T='warga';render();toast('Data tersimpan')}
 function delP(id){if(!confirm('Hapus data ini?'))return;D.pend=D.pend.filter(p=>p.id!==id);save();sync('delPend',{id});render()}
@@ -514,7 +514,7 @@ function setSk(id,sk){const p=D.pend.find(x=>x.id===id);if(!p)return;p.sk=sk==='
 const mutWil=m=>`${esc(m.dusun)} RW ${esc(m.rw)}/RT ${esc(m.rt)}`;
 const mutDari=m=>m.jenis==='Datang'?`Luar desa: ${esc(m.asal||'-')}`:mutWil(m);
 const mutKe=m=>m.jenis==='Datang'?mutWil(m):`Luar desa: ${esc(m.tujuan||'-')}`;
-const mutRow=m=>`<div class="mrow"><span class="chip j-${m.jenis}">${m.jenis}</span><div style="flex:1;min-width:0"><b>${esc(m.nama)}</b><br><small>Dari: ${mutDari(m)} · Ke: ${mutKe(m)}<br>${esc(m.tgl)}${m.ket?' · '+esc(m.ket):''}</small></div></div>`;
+const mutRow=m=>`<div class="mrow"><span class="chip j-${m.jenis}">${m.jenis}</span><div style="flex:1;min-width:0"><b>${esc(m.nama)}</b><br><small>Dari: ${mutDari(m)} · Ke: ${mutKe(m)}<br>${esc(m.tgl)}${m.ket?' · '+esc(m.ket):''}</small>${aksiRow('mutasi',m)}</div></div>`;
 function mutasiRT(){
  const list=myMut().slice().sort((a,b)=>String(b.tgl).localeCompare(String(a.tgl))),L=mine();
  const dat=MJ==='Datang';
@@ -615,7 +615,7 @@ async function hapusLampiran(aid,lid){
 }
 function lampBar(x){
  const n=x.jumlahLampiran||0;
- return`<div class="lampbar"><button class="sec sm" onclick="tambahLampiran('${x.id}')">${ic('plus')} Tambah foto/dokumen</button>${n?`<button class="sec sm" onclick="bukaLampiran('${x.id}')">${ic('eye')} ${LAMPC[x.id]?'Tutup':'Lihat'} lampiran (${n})</button>`:''}</div>${lampHTML(x.id)}`;
+ return`<div class="lampbar"><button class="sec sm" onclick="tambahLampiran('${x.id}')">${ic('plus')} Tambah foto/dokumen</button>${n?`<button class="sec sm" onclick="bukaLampiran('${x.id}')">${ic('eye')} ${LAMPC[x.id]?'Tutup':'Lihat'} lampiran (${n})</button>`:''}</div>${lampHTML(x.id)}${aksiRow('aduan',x)}`;
 }
 function lampHTML(id){
  const L=LAMPC[id];if(!L)return'';
@@ -810,21 +810,21 @@ function dash(){
  return`<div class="stats">${sc('users','#4f46e5',h.jiwa,'Total jiwa')}${sc('kk','#0891b2',h.kk,'Kartu keluarga')}${sc('mIn','#059669',dB,'Datang bulan ini')}${sc('mOut','#dc2626',pB,'Pindah bulan ini')}${sc('bell','#f59e0b',ab,'Pengaduan baru')}</div>${grafik(L,M,'dusun')}`;
 }
 const flt=()=>{const q=F.q.toLowerCase();return D.pend.filter(p=>(!F.d||p.dusun===F.d)&&(!q||(p.nama+p.nik+p.nkk).toLowerCase().includes(q)))};
-const tbl=L=>`<table><tr><th>NIK</th><th>Nama</th><th>NKK</th><th>L/P</th><th>Lahir</th><th>Status kawin</th><th>Pekerjaan</th><th>Sekolah</th><th>Bansos</th><th>Alamat</th><th>Wilayah</th></tr>${L.map(p=>`<tr><td>${esc(p.nik)}</td><td><b>${esc(p.nama)}</b></td><td>${esc(p.nkk)}</td><td>${esc(p.jk)}</td><td>${esc(p.tl)}, ${esc(p.tg)}</td><td>${esc(p.sk||'-')}</td><td>${esc(p.pk)}</td><td>${esc(p.pd)}</td><td>${p.bn.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</td><td>${esc(p.al)}</td><td>${esc(p.dusun)} ${esc(p.rw)}/${esc(p.rt)}</td></tr>`).join('')}</table>`;
+const tbl=L=>`<table><tr><th>NIK</th><th>Nama</th><th>NKK</th><th>L/P</th><th>Lahir</th><th>Status kawin</th><th>Pekerjaan</th><th>Sekolah</th><th>Bansos</th><th>Alamat</th><th>Wilayah</th><th>Aksi</th></tr>${L.map(p=>`<tr><td>${esc(p.nik)}</td><td><b>${esc(p.nama)}</b></td><td>${esc(p.nkk)}</td><td>${esc(p.jk)}</td><td>${esc(p.tl)}, ${esc(p.tg)}</td><td>${esc(p.sk||'-')}</td><td>${esc(p.pk)}</td><td>${esc(p.pd)}</td><td>${p.bn.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</td><td>${esc(p.al)}</td><td>${esc(p.dusun)} ${esc(p.rw)}/${esc(p.rt)}</td><td><button class="sec sm" onclick="mulaiEditPend('${p.id}')">${ic('edit')}</button> <button class="dng sm" onclick="delP('${p.id}')">${ic('trash')}</button></td></tr>`).join('')}</table>`;
 function fl(){$('#tb').innerHTML=tbl(flt());$('#cnt').textContent=flt().length+' jiwa'}
 function dataAdmin(){
- return`<div class="card"><div class="g"><div><input placeholder="Cari nama / NIK / NKK" value="${esc(F.q)}" oninput="F.q=this.value;fl()"></div><div class="g k" style="gap:8px"><select onchange="F.d=this.value;fl()"><option value="">Semua dusun</option>${opt(dnames(),F.d)}</select><button onclick="csvP()">${ic('dl')} CSV</button></div></div>
+ return editorPend()+`<div class="card"><div class="g"><div><input placeholder="Cari nama / NIK / NKK" value="${esc(F.q)}" oninput="F.q=this.value;fl()"></div><div class="g k" style="gap:8px"><select onchange="F.d=this.value;fl()"><option value="">Semua dusun</option>${opt(dnames(),F.d)}</select><button onclick="csvP()">${ic('dl')} CSV</button></div></div>
  <div class="row2" style="margin:12px 2px 0;color:var(--mu)"><span id="cnt">${flt().length} jiwa</span><span>${new Set(flt().map(p=>p.nkk)).size} KK</span></div>
  <div class="tw" id="tb" style="margin-top:8px">${tbl(flt())}</div></div>`;
 }
 function csvP(){dlcsv(flt(),['nkk','hub','nik','nama','tl','tg','jk','ay','ib','sk','pk','pd','bn','al','dusun','rw','rt'],'data-penduduk.csv')}
 function mutasiAdmin(){
  const h=hitung(D.pend,D.mutasi),tr=trend(D.mutasi),list=D.mutasi.filter(m=>(!F.d||m.dusun===F.d)&&(!F.j||m.jenis===F.j)).sort((a,b)=>String(b.tgl).localeCompare(String(a.tgl)));
- const mt=m=>`<tr><td>${esc(m.tgl)}</td><td><span class="chip j-${m.jenis}">${m.jenis}</span></td><td><b>${esc(m.nama)}</b></td><td>${esc(m.nik)}</td><td>${mutDari(m)}</td><td>${mutKe(m)}</td><td>${esc(m.ket)}</td></tr>`;
+ const mt=m=>`<tr><td>${esc(m.tgl)}</td><td><span class="chip j-${m.jenis}">${m.jenis}</span></td><td><b>${esc(m.nama)}</b></td><td>${esc(m.nik)}</td><td>${mutDari(m)}</td><td>${mutKe(m)}</td><td>${esc(m.ket)}</td><td>${aksiBtnRow('mutasi',m)}</td></tr>${isEd('mutasi',m.id)?`<tr><td colspan="8">${edForm('mutasi',m)}</td></tr>`:''}`;
  return`<div class="stats">${sc('mIn','#059669',h.datang,'Total kedatangan')}${sc('mOut','#dc2626',h.pindah,'Total kepindahan')}${sc('chart','#4f46e5',h.datang-h.pindah,'Selisih (datang − pindah)')}</div>
  <div class="card"><h2>Tren 6 bulan terakhir</h2>${gbars(tr.labels,[{n:'Datang',c:'#059669',vals:tr.datang},{n:'Pindah',c:'#dc2626',vals:tr.pindah}])}</div>
  <div class="card"><div class="g"><select onchange="F.d=this.value;render()"><option value="">Semua dusun</option>${opt(dnames(),F.d)}</select><div class="g k" style="gap:8px"><select onchange="F.j=this.value;render()"><option value="" ${!F.j?'selected':''}>Semua jenis</option><option value="Datang" ${F.j==='Datang'?'selected':''}>Kedatangan</option><option value="Pindah" ${F.j==='Pindah'?'selected':''}>Kepindahan</option></select><button onclick="csvM()">${ic('dl')} CSV</button></div></div>
- <div class="tw" style="margin-top:12px"><table><tr><th>Tanggal</th><th>Jenis</th><th>Nama</th><th>NIK</th><th>Dari</th><th>Ke</th><th>Keterangan</th></tr>${list.map(mt).join('')||'<tr><td colspan="7" class="empty">Belum ada mutasi</td></tr>'}</table></div></div>`;
+ <div class="tw" style="margin-top:12px"><table><tr><th>Tanggal</th><th>Jenis</th><th>Nama</th><th>NIK</th><th>Dari</th><th>Ke</th><th>Keterangan</th><th>Aksi</th></tr>${list.map(mt).join('')||'<tr><td colspan="8" class="empty">Belum ada mutasi</td></tr>'}</table></div></div>`;
 }
 function csvM(){const list=D.mutasi.filter(m=>(!F.d||m.dusun===F.d)&&(!F.j||m.jenis===F.j));dlcsv(list,['tgl','jenis','nik','nama','jk','dusun','rw','rt','asal','tujuan','ket'],'mutasi-penduduk.csv')}
 function rekapAdmin(){
@@ -966,9 +966,60 @@ function simpanPeristiwa(){
 function peristiwaList(){
  const L=(D.peristiwa||[]).slice().sort((a,b)=>String(b.tgl).localeCompare(String(a.tgl)));
  if(!L.length)return'<p class="empty">Belum ada peristiwa tercatat</p>';
- return L.map(x=>`<div class="mrow"><span class="chip">${ic(PIK(x.jenis))} ${esc(x.jenis)}</span><div style="flex:1;min-width:0"><b>${esc(x.nama)}</b><br><small>${esc(x.tgl)} · ${esc(x.dusun)} RW ${esc(x.rw)}/RT ${esc(x.rt)}${x.pasangan?` · ${x.jenis==='Kelahiran'?'Orang tua':'Pasangan'}: ${esc(x.pasangan)}`:''}${x.ket?' · '+esc(x.ket):''}</small></div></div>`).join('');
+ return L.map(x=>`<div class="mrow"><span class="chip">${ic(PIK(x.jenis))} ${esc(x.jenis)}</span><div style="flex:1;min-width:0"><b>${esc(x.nama)}</b><br><small>${esc(x.tgl)} · ${esc(x.dusun)} RW ${esc(x.rw)}/RT ${esc(x.rt)}${x.pasangan?` · ${x.jenis==='Kelahiran'?'Orang tua':'Pasangan'}: ${esc(x.pasangan)}`:''}${x.ket?' · '+esc(x.ket):''}</small>${aksiRow('peristiwa',x)}</div></div>`).join('');
 }
 
+const isEd=(t,id)=>EDIT.tipe===t&&EDIT.id===id;
+function mulaiEdit(t,id){EDIT={tipe:t,id};render()}
+function batalEdit(){EDIT={tipe:null,id:null};render()}
+async function aksi(action,data,ok){
+ try{await api(action,data);EDIT={tipe:null,id:null};await pull();render();if(ok)toast(ok)}
+ catch(e){toast(e.message)}
+}
+function aksiBtnRow(t,x){
+ return`<div class="lampbar" style="margin-top:8px"><button class="sec sm" onclick="mulaiEdit('${t}','${x.id}')">${ic('edit')} Ubah</button><button class="dng sm" onclick="hapusItem('${t}','${x.id}')">${ic('trash')} Hapus</button></div>`;
+}
+function aksiRow(t,x){return aksiBtnRow(t,x)+(isEd(t,x.id)?edForm(t,x):'')}
+function edForm(t,x){
+ let f='';
+ if(t==='aduan')f=`<label>Judul</label><input id="ed_judul" value="${esc(x.judul)}"><label>Isi pengaduan</label><textarea id="ed_isi" rows="3">${esc(x.isi)}</textarea>`;
+ if(t==='peristiwa')f=`<div class="g"><div><label>Tanggal</label><input id="ed_tgl" type="date" value="${esc(x.tgl)}"></div><div><label>Nama${x.pendId?' (ubah lewat menu Warga)':''}</label><input id="ed_nama" value="${esc(x.nama)}" ${x.pendId?'disabled':''}></div>${x.jenis==='Kematian'?'':`<div><label>${x.jenis==='Kelahiran'?'Orang tua':'Pasangan'}</label><input id="ed_pasangan" value="${esc(x.pasangan||'')}"></div>`}<div><label>Keterangan</label><input id="ed_ket" value="${esc(x.ket||'')}"></div></div>`;
+ if(t==='mutasi')f=`<div class="g"><div><label>Tanggal</label><input id="ed_tgl" type="date" value="${esc(x.tgl)}"></div>${x.jenis==='Datang'?`<div><label>Asal (luar desa)</label><input id="ed_asal" value="${esc(x.asal||'')}"></div>`:`<div><label>Tujuan (luar desa)</label><input id="ed_tujuan" value="${esc(x.tujuan||'')}"></div>`}<div><label>Keterangan</label><input id="ed_ket" value="${esc(x.ket||'')}"></div></div>`;
+ return`<div class="card" style="margin-top:10px;background:var(--bg);box-shadow:none">${f}<div class="row3" style="margin-top:12px"><button onclick="simpanEdit('${t}','${x.id}')">${ic('edit')} Simpan perubahan</button><button class="sec" onclick="batalEdit()">Batal</button></div></div>`;
+}
+function simpanEdit(t,id){
+ if(t==='aduan'){const judul=v('ed_judul').trim(),isi=v('ed_isi').trim();if(!judul||!isi)return toast('Judul dan isi tidak boleh kosong');return aksi('updPengaduan',{id,row:{judul,isi}},'Pengaduan diubah')}
+ if(t==='peristiwa')return aksi('updPeristiwa',{id,row:{tgl:v('ed_tgl'),nama:v('ed_nama'),pasangan:v('ed_pasangan'),ket:v('ed_ket')}},'Peristiwa diubah');
+ if(t==='mutasi')return aksi('updMutasi',{id,row:{tgl:v('ed_tgl'),asal:v('ed_asal'),tujuan:v('ed_tujuan'),ket:v('ed_ket')}},'Mutasi diubah');
+}
+function hapusItem(t,id){
+ const pesan={aduan:'Hapus pengaduan ini beserta lampirannya?',
+  peristiwa:'Hapus catatan peristiwa ini? Jika ini kematian, warga akan dikembalikan ke data penduduk.',
+  mutasi:'Hapus catatan mutasi ini? Kedatangan: warga yang ditambahkan ikut dihapus. Kepindahan: warga dikembalikan ke data penduduk.'}[t];
+ if(!confirm(pesan))return;
+ const act={aduan:'delPengaduan',peristiwa:'delPeristiwa',mutasi:'delMutasi'}[t];
+ aksi(act,{id},'Data dihapus');
+}
+function editorPend(){
+ if(EDIT.tipe!=='pend')return'';
+ return`<div class="card" style="border:2px solid #6366f1"><h2>Ubah Data Warga</h2><small style="color:var(--mu)">NIK tidak dapat diubah. Untuk pindah wilayah gunakan menu Mutasi.</small>${formPend()}<div class="row3" style="margin-top:14px"><button onclick="simpanEditPend()">${ic('edit')} Simpan perubahan</button><button class="sec" onclick="batalEdit()">Batal</button></div></div>`;
+}
+function mulaiEditPend(id){
+ const p=D.pend.find(x=>x.id===id);if(!p)return toast('Data tidak ditemukan');
+ EDIT={tipe:'pend',id};T=S.role==='admin'?'data':'warga';render();fillPend(p);window.scrollTo({top:0,behavior:'smooth'});
+}
+function fillPend(p){
+ const set=(id,val)=>{const e=$('#'+id);if(e)e.value=val==null?'':val};
+ set('f_nkk',p.nkk);set('f_hub',p.hub);set('f_nik',p.nik);set('f_nama',p.nama);set('f_tl',p.tl);set('f_tg',p.tg);
+ set('f_jk',p.jk);set('f_ay',p.ay);set('f_ib',p.ib);set('f_pk',p.pk);set('f_pd',p.pd);set('f_sk',p.sk);set('f_al',p.al);set('f_rt',p.rt);
+ const nik=$('#f_nik');if(nik)nik.disabled=true;
+ document.querySelectorAll('[name=bn]').forEach(c=>c.checked=(p.bn||[]).includes(c.value));
+}
+function simpanEditPend(){
+ const row=readPend();if(!row)return;
+ const {id:_a,nik:_b,dusun:_c,rw:_d,rt:_e,...rest}=row;
+ aksi('updPend',{id:EDIT.id,row:rest},'Data warga diperbarui');
+}
 function renDusun(id){
  const d=D.dusun.find(x=>x.id===id),nama=v('dn_'+id).trim();
  if(!nama)return toast('Nama dusun kosong');

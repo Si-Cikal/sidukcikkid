@@ -1,0 +1,111 @@
+rules_version = '2';
+
+// SIDUK Desa - aturan keamanan Firestore.
+// Admin: akses penuh. RW: seluruh RT di RW-nya. RT: hanya RT-nya.
+// Aturan ini ditegakkan oleh server Firebase, sehingga tidak bisa dilewati dari browser.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+    function isAdmin() {
+      return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    function isPetugas() {
+      return signedIn() && exists(/databases/$(database)/documents/petugas/$(request.auth.uid));
+    }
+    function me() {
+      return get(/databases/$(database)/documents/petugas/$(request.auth.uid)).data;
+    }
+    function wilayah(d) {
+      return isAdmin() || (isPetugas() && me().dusun == d.dusun && me().rw == d.rw
+        && (me().jabatan == 'RW' || me().rt == d.rt));
+    }
+
+    match /admins/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow write: if false; // admin dibuat lewat Firebase Console
+    }
+
+    match /petugas/{uid} {
+      allow read: if isAdmin() || (signedIn() && request.auth.uid == uid);
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin() || (signedIn() && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['logo', 'terakhir']));
+    }
+
+    match /penduduk/{id} {
+      allow read: if wilayah(resource.data);
+      allow create: if wilayah(request.resource.data);
+      allow update: if wilayah(resource.data) && wilayah(request.resource.data);
+      allow delete: if wilayah(resource.data);
+    }
+
+    // Indeks NIK: menjamin NIK tidak dobel di seluruh desa
+    match /niks/{nik} {
+      allow read: if signedIn();
+      allow create: if wilayah(request.resource.data);
+      allow update: if isAdmin();
+      allow delete: if isAdmin() || wilayah(resource.data);
+    }
+
+    match /pengaduan/{id} {
+      allow read: if wilayah(resource.data);
+      allow create: if wilayah(request.resource.data);
+      // petugas hanya boleh mengubah penanda jumlah lampiran; balasan tetap hak admin
+      allow update: if isAdmin() || (wilayah(resource.data)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['judul', 'isi', 'jumlahLampiran']));
+      allow delete: if isAdmin() || wilayah(resource.data);
+    }
+
+    // Lampiran (foto/dokumen) mengikuti wilayah pengaduan induknya
+    match /pengaduan/{pid}/lampiran/{lid} {
+      allow read, create, delete: if wilayah(get(/databases/$(database)/documents/pengaduan/$(pid)).data);
+      allow update: if false;
+    }
+
+    match /mutasi/{id} {
+      allow read: if wilayah(resource.data);
+      allow create: if wilayah(request.resource.data);
+      allow update: if isAdmin() || (wilayah(resource.data) && wilayah(request.resource.data));
+      allow delete: if isAdmin() || wilayah(resource.data);
+    }
+
+    match /dusun/{id} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    match /bantuan/{id} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    match /peristiwa/{id} {
+      allow read: if wilayah(resource.data);
+      allow create: if wilayah(request.resource.data);
+      allow update: if isAdmin() || (wilayah(resource.data) && wilayah(request.resource.data));
+      allow delete: if isAdmin() || wilayah(resource.data);
+    }
+
+    match /settings/{id} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    // Riwayat: semua petugas boleh mencatat, hanya admin yang boleh membaca
+    match /audit/{id} {
+      allow create: if signedIn();
+      allow read: if isAdmin();
+      allow update, delete: if false;
+    }
+
+    // Rekap publik: angka saja, tanpa nama atau NIK. Boleh dibaca siapa pun.
+    match /rekap/{id} {
+      allow read: if true;
+      allow create, update: if wilayah(request.resource.data);
+      allow delete: if isAdmin() || wilayah(resource.data);
+    }
+  }
+}

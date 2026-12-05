@@ -5,7 +5,7 @@
 const FBX = {ok:false, cfg:null, auth:null, db:null, me:null};
 const FBX_DOMAIN = 'siduk.app';
 const FBX_BLN = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
-const FBX_MUTASI = {addPend:1,delPend:1,setSk:1,addMutasi:1,addAduan:1,reply:1,addDusun:1,renDusun:1,delDusun:1,addPetugas:1,resetPin:1,setLogo:1,delPetugas:1,addBantuan:1,delBantuan:1,addPeristiwa:1,addLampiran:1,delLampiran:1};
+const FBX_MUTASI = {addPend:1,delPend:1,setSk:1,addMutasi:1,addAduan:1,reply:1,addDusun:1,renDusun:1,delDusun:1,addPetugas:1,resetPin:1,setLogo:1,delPetugas:1,addBantuan:1,delBantuan:1,addPeristiwa:1,addLampiran:1,delLampiran:1,updPengaduan:1,delPengaduan:1,updPeristiwa:1,delPeristiwa:1,updMutasi:1,delMutasi:1,updPend:1,delPend:1};
 const FBX_LAMP_TIPE = ['image/jpeg','application/pdf','application/msword','application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
 const FBX_LAMP_MAKS = 880000; // karakter base64, di bawah batas 1 MiB per dokumen Firestore
 const FBX_BANTUAN_STD = ['PKH','BPNT','PBI-JKN','BLT Desa','PIP']; // isi awal, hanya sekali saat admin pertama kali membuka aplikasi
@@ -182,6 +182,19 @@ async function fbHapusWarga(id){
   return p;
 }
 
+// Kembalikan warga dari snapshot (dipakai saat catatan kematian/pindah dihapus)
+async function fbPulihWarga(snap){
+  if(!snap || !snap.id || !snap.nik) return;
+  const db = FBX.db, idx = db.collection('niks').doc(String(snap.nik));
+  if((await idx.get()).exists) return; // NIK sudah terdaftar lagi, jangan ditimpa
+  const ref = db.collection('penduduk').doc(String(snap.id));
+  if((await ref.get()).exists) return;
+  const b = db.batch();
+  b.set(ref, snap);
+  b.set(idx, {pid: String(snap.id), dusun: String(snap.dusun), rw: String(snap.rw), rt: String(snap.rt)});
+  await b.commit();
+}
+
 async function fbBatchUpdate(docs, data){
   for(let i = 0; i < docs.length; i += 400){
     const b = FBX.db.batch();
@@ -321,9 +334,10 @@ const FBX_AKSI = {
       const pend = fbClean(d.pend);
       if(!fbOwn(pend)) throw new Error('Bukan wilayah Anda');
       await fbTambahWarga(pend);
+      m.pendId = String(pend.id);
       await db.collection('mutasi').doc(String(m.id)).set(m);
     }else{
-      const p = await fbHapusWarga(d.id);
+      m.snapshot = await fbHapusWarga(d.id);
       await db.collection('mutasi').doc(String(m.id)).set(m);
     }
     await fbTouch();
@@ -504,14 +518,19 @@ const FBX_AKSI = {
     const db = FBX.db, pid = String(row.pendId || ''), pasId = String(row.pasanganPendId || '');
     // Kematian: warga dikeluarkan dari data penduduk (sama seperti pindah keluar)
     if(row.jenis === 'Kematian' && pid){
-      await fbHapusWarga(pid).catch(e => { if(e.message === 'Data warga tidak ditemukan') return null; throw e; });
+      const dihapus = await fbHapusWarga(pid).catch(e => { if(e.message === 'Data warga tidak ditemukan') return null; throw e; });
+      if(dihapus) row.snapshot = dihapus; // untuk dipulihkan jika catatan dihapus
     }
     // Pernikahan / perceraian: ubah status perkawinan hanya untuk warga yang ada di wilayah ini
     if(row.jenis === 'Pernikahan' || row.jenis === 'Perceraian'){
       const sk = row.jenis === 'Pernikahan' ? 'Menikah' : 'Cerai Hidup';
       for(const id of [pid, pasId].filter(Boolean)){
         const ref = db.collection('penduduk').doc(id), s = await ref.get();
-        if(s.exists && fbOwn(s.data())) await ref.update({sk});
+        if(s.exists && fbOwn(s.data())){
+          row.prevSk = row.prevSk || {};
+          row.prevSk[id] = s.data().sk || '';
+          await ref.update({sk});
+        }
       }
     }
     await db.collection('peristiwa').doc(String(row.id)).set(row);
@@ -554,6 +573,98 @@ const FBX_AKSI = {
     b.delete(lref);
     b.update(ref, {jumlahLampiran: firebase.firestore.FieldValue.increment(-1)});
     await b.commit();
+    return {};
+  },
+
+  updPengaduan: async d => {
+    const ref = FBX.db.collection('pengaduan').doc(String(d.id || '')), s = await ref.get();
+    if(!s.exists || !fbOwn(s.data())) throw new Error('Pengaduan tidak ditemukan');
+    const x = fbClean(d.row || {}), judul = String(x.judul || '').trim(), isi = String(x.isi || '').trim();
+    if(!judul || !isi) throw new Error('Judul dan isi tidak boleh kosong');
+    await ref.update({judul, isi});
+    return {};
+  },
+
+  delPengaduan: async d => {
+    const ref = FBX.db.collection('pengaduan').doc(String(d.id || '')), s = await ref.get();
+    if(!s.exists) return {};
+    if(!fbOwn(s.data())) throw new Error('Bukan wilayah Anda');
+    const lamp = await ref.collection('lampiran').get();
+    await fbBatchDelete(lamp.docs.map(x => x.ref));
+    await ref.delete();
+    return {};
+  },
+
+  updPeristiwa: async d => {
+    const ref = FBX.db.collection('peristiwa').doc(String(d.id || '')), s = await ref.get();
+    if(!s.exists || !fbOwn(s.data())) throw new Error('Data tidak ditemukan');
+    const old = s.data(), x = fbClean(d.row || {});
+    const upd = {tgl: String(x.tgl || old.tgl), pasangan: String(x.pasangan || ''), ket: String(x.ket || '')};
+    if(!old.pendId) upd.nama = String(x.nama || '').trim() || old.nama; // nama warga dari data penduduk diubah lewat menu Ubah warga
+    await ref.update(upd);
+    await fbTouch();
+    return {};
+  },
+
+  delPeristiwa: async d => {
+    const db = FBX.db, ref = db.collection('peristiwa').doc(String(d.id || '')), s = await ref.get();
+    if(!s.exists) return {};
+    const r = s.data();
+    if(!fbOwn(r)) throw new Error('Bukan wilayah Anda');
+    if(r.jenis === 'Kematian') await fbPulihWarga(r.snapshot);
+    if(r.jenis === 'Pernikahan' || r.jenis === 'Perceraian'){
+      for(const [id, sk] of Object.entries(r.prevSk || {})){
+        const pr = db.collection('penduduk').doc(id), ps = await pr.get();
+        if(ps.exists && fbOwn(ps.data())) await pr.update({sk});
+      }
+    }
+    await ref.delete();
+    await fbTouch();
+    await fbRekapAt([r]);
+    return {};
+  },
+
+  updMutasi: async d => {
+    const ref = FBX.db.collection('mutasi').doc(String(d.id || '')), s = await ref.get();
+    if(!s.exists || !fbOwn(s.data())) throw new Error('Data tidak ditemukan');
+    const old = s.data(), x = fbClean(d.row || {});
+    const upd = {tgl: String(x.tgl || old.tgl), asal: String(x.asal || ''), tujuan: String(x.tujuan || ''), ket: String(x.ket || '')};
+    await ref.update(upd);
+    await fbTouch();
+    await fbRekapAt([{...old, ...upd}]);
+    return {};
+  },
+
+  delMutasi: async d => {
+    const db = FBX.db, ref = db.collection('mutasi').doc(String(d.id || '')), s = await ref.get();
+    if(!s.exists) return {};
+    const m = s.data();
+    if(!fbOwn(m)) throw new Error('Bukan wilayah Anda');
+    // Kedatangan: warga yang ditambahkan ikut dihapus. Kepindahan: warga dikembalikan.
+    if(m.jenis === 'Datang' && m.pendId) await fbHapusWarga(m.pendId).catch(() => null);
+    if(m.jenis === 'Pindah' && m.snapshot) await fbPulihWarga(m.snapshot);
+    await ref.delete();
+    await fbTouch();
+    await fbRekapAt([m]);
+    return {};
+  },
+
+  updPend: async d => {
+    const ref = FBX.db.collection('penduduk').doc(String(d.id || '')), s = await ref.get();
+    if(!s.exists || !fbOwn(s.data())) throw new Error('Data warga tidak ditemukan');
+    const old = s.data(), x = fbClean(d.row || {});
+    const nama = String(x.nama || '').trim();
+    if(!nama) throw new Error('Nama kosong');
+    if(!/^\d{16}$/.test(String(x.nkk || ''))) throw new Error('No. KK harus 16 digit');
+    const upd = {
+      nkk: String(x.nkk), hub: String(x.hub || ''), nama, tl: String(x.tl || ''), tg: String(x.tg || old.tg),
+      jk: String(x.jk || old.jk), ay: String(x.ay || ''), ib: String(x.ib || ''), pk: String(x.pk || ''),
+      pd: String(x.pd || ''), al: String(x.al || ''), sk: String(x.sk || ''),
+      bn: Array.isArray(x.bn) && x.bn.length ? x.bn : ['Tidak ada']
+    };
+    await ref.update(upd);
+    await fbTouch();
+    await fbRekapAt([{...old, ...upd}]);
     return {};
   },
 
