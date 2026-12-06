@@ -198,6 +198,7 @@ PEND=['Akademi/Diploma III/S.Muda','Belum Tamat SD/Sederajat','Diploma I/II','Di
 BAN=['PKH','BPNT','PBI-JKN','BLT Desa','PIP'],
 HUB=['Kepala Keluarga','Istri','Suami','Anak','Menantu','Cucu','Orang Tua','Mertua','Famili Lain','Lainnya'],
 SK=['Belum Menikah','Menikah','Cerai Hidup','Cerai Mati'],
+AG=['Islam','Kristen','Katolik','Hindu','Buddha','Konghucu','Lainnya'],
 BLN=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'],
 DCOL=['#6366f1','#10b981','#f59e0b','#ec4899','#64748b','#cbd5e1'];
 const P={home:'M3 11l9-8 9 8M5 10v10h14V10',plus:'M12 5v14M5 12h14',list:'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',chat:'M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z',users:'M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8M23 21v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8',out:'M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9',dl:'M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3',rf:'M23 4v6h-6M1 20v-6h6M3.5 9a9 9 0 0114.9-3.4L23 10M1 14l4.6 4.4A9 9 0 0020.5 15',kk:'M3 21V9l9-6 9 6v12M9 21v-7h6v7',gift:'M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 110-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 100-5C13 2 12 7 12 7z',bell:'M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0',
@@ -475,7 +476,7 @@ async function refresh(){if(!URL_())return toast('Mode demo: tidak ada server');
 /* ----- Petugas RT/RW ----- */
 function formPend(){
  return`<h3>Keluarga</h3><div class="g"><div><label>No. KK (NKK) *</label><input id="f_nkk" inputmode="numeric" maxlength="16" placeholder="16 digit"></div><div><label>Hubungan dalam KK</label><select id="f_hub">${opt(HUB)}</select></div></div>
-<h3 style="margin-top:18px">Data pribadi</h3><div class="g"><div><label>NIK *</label><input id="f_nik" inputmode="numeric" maxlength="16" placeholder="16 digit"></div><div><label>Nama lengkap *</label><input id="f_nama"></div><div><label>Tempat lahir</label><input id="f_tl"></div><div><label>Tanggal lahir *</label><input id="f_tg" type="date"></div><div><label>Jenis kelamin</label><select id="f_jk"><option value="L">Laki-laki</option><option value="P">Perempuan</option></select></div><div><label>Status perkawinan</label><select id="f_sk">${opt(SK)}</select></div><div><label>Pekerjaan</label><select id="f_pk">${opt(PEK)}</select></div><div><label>Jenjang sekolah</label><select id="f_pd">${opt(PEND)}</select></div><div><label>Nama ayah</label><input id="f_ay"></div><div><label>Nama ibu</label><input id="f_ib"></div></div>
+<h3 style="margin-top:18px">Data pribadi</h3><div class="g"><div><label>NIK *</label><input id="f_nik" inputmode="numeric" maxlength="16" placeholder="16 digit"></div><div><label>Nama lengkap *</label><input id="f_nama"></div><div><label>Tempat lahir</label><input id="f_tl"></div><div><label>Tanggal lahir *</label><input id="f_tg" type="date"></div><div><label>Jenis kelamin</label><select id="f_jk"><option value="L">Laki-laki</option><option value="P">Perempuan</option></select></div><div><label>Status perkawinan</label><select id="f_sk">${opt(SK)}</select></div><div><label>Pekerjaan</label><select id="f_pk">${opt(PEK)}</select></div><div><label>Jenjang sekolah</label><select id="f_pd">${opt(PEND)}</select></div><div><label>Agama</label><select id="f_ag">${opt(AG)}</select></div><div><label>Nama ayah</label><input id="f_ay"></div><div><label>Nama ibu</label><input id="f_ib"></div></div>
 <label>Alamat lengkap</label><input id="f_al" placeholder="Blok / jalan / nomor">
 ${S.sc.jab==='RW'?`<label>RT *</label><input id="f_rt" placeholder="contoh: 01" maxlength="3" inputmode="numeric">`:''}
 <h3 style="margin-top:18px">Bansos yang diterima</h3><div class="chk">${bantuanNames().map(x=>`<label><input type="checkbox" name="bn" value="${esc(x)}">${esc(x)}</label>`).join('')||'<small style="color:var(--mu)">Belum ada jenis bantuan. Minta admin menambahkannya.</small>'}</div>`;
@@ -488,12 +489,12 @@ function readPend(){
  if(S.sc.jab==='RW'&&!v('f_rt').trim())return fail('Isi RT warga');
  const bn=[...document.querySelectorAll('[name=bn]:checked')].map(x=>x.value);
  const rt=S.sc.jab==='RW'?pad(v('f_rt')):S.sc.rt;
- return{id:nik,nkk,hub:v('f_hub'),nik,nama,tl:v('f_tl'),tg,jk:v('f_jk'),ay:v('f_ay'),ib:v('f_ib'),pk:v('f_pk'),pd:v('f_pd'),bn:bn.length?bn:['Tidak ada'],al:v('f_al'),sk:v('f_sk'),dusun:S.sc.dusun,rw:S.sc.rw,rt};
+ return{id:nik,nkk,hub:v('f_hub'),nik,nama,tl:v('f_tl'),tg,jk:v('f_jk'),ay:v('f_ay'),ib:v('f_ib'),pk:v('f_pk'),pd:v('f_pd'),ag:v('f_ag'),bn:bn.length?bn:['Tidak ada'],al:v('f_al'),sk:v('f_sk'),dusun:S.sc.dusun,rw:S.sc.rw,rt};
 }
 function rt(){
  const sub=`${S.sc.jab==='RW'?'Petugas RW':'Petugas RT'} · ${esc(S.sc.dusun)} · RW ${esc(S.sc.rw)}${S.sc.jab==='RW'?'':' / RT '+esc(S.sc.rt)}`;
  let b;
- if(T==='input')b=`<div class="card">${formPend()}<button class="w" style="margin-top:16px" onclick="addP()">${ic('plus')} Simpan Data Warga</button></div>`;
+ if(T==='input')b=`${panelKK()}<div class="card">${formPend()}<button class="w" style="margin-top:16px" onclick="addP()">${ic('plus')} Simpan Data Warga</button></div>`;
  else if(T==='warga')b=`${editorPend()}<div class="card"><input placeholder="Cari nama / NIK / NKK" value="${esc(F.q)}" oninput="F.q=this.value;$('#lst').innerHTML=lst()"></div><div id="lst">${lst()}</div>`;
  else if(T==='mutasi')b=mutasiRT();
  else if(T==='rekap')b=rekapRT();
@@ -1011,7 +1012,7 @@ function mulaiEditPend(id){
 function fillPend(p){
  const set=(id,val)=>{const e=$('#'+id);if(e)e.value=val==null?'':val};
  set('f_nkk',p.nkk);set('f_hub',p.hub);set('f_nik',p.nik);set('f_nama',p.nama);set('f_tl',p.tl);set('f_tg',p.tg);
- set('f_jk',p.jk);set('f_ay',p.ay);set('f_ib',p.ib);set('f_pk',p.pk);set('f_pd',p.pd);set('f_sk',p.sk);set('f_al',p.al);set('f_rt',p.rt);
+ set('f_jk',p.jk);set('f_ag',p.ag);set('f_ay',p.ay);set('f_ib',p.ib);set('f_pk',p.pk);set('f_pd',p.pd);set('f_sk',p.sk);set('f_al',p.al);set('f_rt',p.rt);
  const nik=$('#f_nik');if(nik)nik.disabled=true;
  document.querySelectorAll('[name=bn]').forEach(c=>c.checked=(p.bn||[]).includes(c.value));
 }
@@ -1020,6 +1021,124 @@ function simpanEditPend(){
  const {id:_a,nik:_b,dusun:_c,rw:_d,rt:_e,...rest}=row;
  aksi('updPend',{id:EDIT.id,row:rest},'Data warga diperbarui');
 }
+/* ===== Daftar warga dari foto KK ===== */
+let KK={stage:null,msg:'',hasil:[],nkk:'',alamat:'',err:''};
+const KW_NAMA=['LAKI','PEREMPUAN','ISLAM','KRISTEN','KATOLIK','HINDU','BUDHA','BUDDHA','KONGHUCU','KAWIN','BELUM','CERAI','HIDUP','MATI','KEPALA','KELUARGA','ISTRI','SUAMI','ANAK','MENANTU','CUCU','ORANG','TUA','MERTUA','FAMILI','LAIN','SD','SMP','SMA','SLTA','SLTP','S1','D3','TAMAT','TIDAK','PELAJAR','PETANI','KARYAWAN','WIRASWASTA','MENGURUS','RUMAH','TANGGA','WNI','WNA','NAMA','TEMPAT','TANGGAL','LAHIR','AGAMA','PENDIDIKAN','PEKERJAAN','SEKOLAH','SWASTA','PNS','BURUH','GURU'];
+const escRe=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+function panelKK(){
+ if(KK.stage===null)return`<div class="card" style="border:2px dashed #6366f1;text-align:center"><h2>Daftar dari Foto KK</h2><small style="color:var(--mu)">Cukup foto atau scan KK. Data keluarga dan semua anggotanya dibaca otomatis, lalu Anda periksa sebelum disimpan.</small><div style="margin-top:12px"><button onclick="KK.stage='pilih';KK.err='';render()">${ic('plus')} Mulai dari foto KK</button></div></div>`;
+ if(KK.stage==='pilih')return`<div class="card" style="border:2px solid #6366f1"><h2>Pilih Foto KK</h2><small style="color:var(--mu)">Bisa lebih dari satu foto jika KK terdiri dari beberapa halaman. Foto yang terang dan tidak miring akan lebih akurat.</small><input type="file" id="kk_file" accept="image/*" multiple style="margin-top:12px"><div class="row3" style="margin-top:12px"><button onclick="bacaKKDariInput()">${ic('eye')} Baca KK</button><button class="sec" onclick="batalKK()">Batal</button></div>${KK.err?`<p class="empty" style="color:#b91c1c;margin-top:10px">${esc(KK.err)}</p>`:''}</div>`;
+ if(KK.stage==='proses')return`<div class="card" style="border:2px solid #6366f1"><h2>Membaca KK...</h2><p id="kk_msg" style="color:var(--mu)">${esc(KK.msg)}</p></div>`;
+ // review
+ const baris=KK.hasil.map((h,i)=>`<tr><td><input type="checkbox" id="kk_c${i}" ${h.nik.length===16?'checked':''}></td><td><input id="kk_i${i}" value="${esc(h.nik)}" maxlength="16" style="min-width:150px"></td><td><input id="kk_n${i}" value="${esc(h.nama)}" style="min-width:150px"></td><td><select id="kk_j${i}"><option value="L" ${h.jk==='L'?'selected':''}>L</option><option value="P" ${h.jk==='P'?'selected':''}>P</option></select></td><td><input id="kk_t${i}" value="${esc(h.tl)}" style="min-width:110px"></td><td><input id="kk_g${i}" type="date" value="${esc(h.tg)}"></td><td><select id="kk_h${i}">${opt(HUB,h.hub)}</select></td><td><select id="kk_s${i}">${opt(SK,h.sk||'Belum Menikah')}</select></td><td><select id="kk_a${i}">${opt(AG,h.ag)}</select></td><td><select id="kk_p${i}">${opt(PEK,h.pk)}</select></td><td><select id="kk_d${i}">${opt(PEND,h.pd)}</select></td></tr>`).join('');
+ return`<div class="card" style="border:2px solid #6366f1"><h2>Periksa Hasil Baca KK</h2><small style="color:var(--mu)">Centang warga yang akan disimpan. Perbaiki yang salah sebelum menyimpan, karena pembacaan foto tidak selalu sempurna.</small>
+  <div class="g" style="margin-top:12px"><div><label>No. KK *</label><input id="kk_nkk" value="${esc(KK.nkk)}" maxlength="16" inputmode="numeric"></div><div><label>Alamat</label><input id="kk_al" value="${esc(KK.alamat)}"></div>${S.sc.jab==='RW'?`<div><label>RT *</label><input id="kk_rt" maxlength="3" inputmode="numeric" placeholder="01"></div>`:''}</div>
+  ${KK.hasil.length?`<div class="tw" style="margin-top:12px"><table><tr><th>Simpan</th><th>NIK</th><th>Nama</th><th>JK</th><th>Tempat lahir</th><th>Tgl lahir</th><th>Hubungan</th><th>Status kawin</th><th>Agama</th><th>Pekerjaan</th><th>Pendidikan</th></tr>${baris}</table></div>`:'<p class="empty" style="margin-top:12px">Tidak ada anggota keluarga yang terbaca. Coba foto yang lebih jelas.</p>'}
+  <div class="row3" style="margin-top:14px"><button onclick="simpanKK()">${ic('plus')} Simpan warga terpilih</button><button class="sec" onclick="batalKK()">Batal</button></div></div>`;
+}
+function batalKK(){KK={stage:null,msg:'',hasil:[],nkk:'',alamat:'',err:''};render()}
+function bacaKKDariInput(){
+ const f=[...(($('#kk_file')||{}).files||[])];
+ if(!f.length)return toast('Pilih foto KK dulu');
+ bacaKK(f);
+}
+function muatTesseract(){
+ if(window.Tesseract)return Promise.resolve();
+ return new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';s.onload=()=>res();s.onerror=()=>rej(new Error('pembaca teks tidak bisa dimuat, cek koneksi internet'));document.head.appendChild(s)});
+}
+function skalaKK(file){
+ return new Promise((res,rej)=>{
+  const url=URL.createObjectURL(file),img=new Image();
+  img.onload=()=>{
+   const sc=Math.min(1,2200/Math.max(img.width,img.height)),w=Math.round(img.width*sc),h=Math.round(img.height*sc);
+   const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.drawImage(img,0,0,w,h);
+   const d=g.getImageData(0,0,w,h),a=d.data;
+   for(let i=0;i<a.length;i+=4){const y=0.3*a[i]+0.59*a[i+1]+0.11*a[i+2];const z=Math.max(0,Math.min(255,(y-128)*1.5+128));a[i]=a[i+1]=a[i+2]=z}
+   g.putImageData(d,0,0);URL.revokeObjectURL(url);res(c)};
+  img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('foto tidak bisa dibaca'))};
+  img.src=url;
+ });
+}
+async function bacaKK(files){
+ KK={stage:'proses',msg:'Menyiapkan pembaca teks...',hasil:[],nkk:'',alamat:'',err:''};render();
+ try{
+  await muatTesseract();
+  const worker=await Tesseract.createWorker('ind',1,{logger:m=>{if(m.status==='recognizing text'){const el=$('#kk_msg');if(el)el.textContent='Membaca teks '+Math.round((m.progress||0)*100)+'%'}}});
+  let teks='';
+  for(const f of files){const c=await skalaKK(f);const r=await worker.recognize(c);teks+='\n'+r.data.text}
+  await worker.terminate();
+  const hasil=parseKK(teks);
+  KK={stage:'review',msg:'',hasil:hasil.hasil,nkk:hasil.nkk,alamat:hasil.alamat,err:''};render();
+  if(!hasil.nkk)toast('No. KK tidak terbaca, isi manual');
+ }catch(e){
+  KK={stage:'pilih',msg:'',hasil:[],nkk:'',alamat:'',err:'Gagal membaca foto: '+(e.message||e)+'. Pastikan internet aktif dan foto jelas.'};render();
+ }
+}
+function parseKK(teks){
+ const flat=String(teks).replace(/\r/g,'').replace(/[ \t]+/g,' ');
+ const up=flat.toUpperCase();
+ const nkkM=up.match(/(?:NO\.?\s*KK|NOMOR\s*KK|KK\s*NO\.?)[^0-9]{0,15}(\d{16})/)||up.match(/\b(\d{16})\b/);
+ const nkk=nkkM?nkkM[1]:'';
+ const alM=flat.match(/ALAMAT[^\n]*?:?\s*([^\n]{3,})/i);
+ const alamat=alM?alM[1].replace(/\s+/g,' ').trim():'';
+ const re=/\b(\d{16})\b/g;let m;const pos=[];
+ while((m=re.exec(up))){if(m[1]!==nkk)pos.push({nik:m[1],at:m.index,end:m.index+16})}
+ const seen={};const list=pos.filter(x=>seen[x.nik]?false:(seen[x.nik]=1));
+ const hasil=list.map((x,i)=>{
+  const akhir=i+1<list.length?list[i+1].at:flat.length;
+  const blokR=flat.slice(x.end,akhir).slice(0,700);
+  return{nik:x.nik,...parseBlokKK(blokR)};
+ });
+ return{nkk,alamat,hasil};
+}
+function parseBlokKK(R){
+ const U=R.toUpperCase();
+ const out={nama:'',tl:'',tg:'',jk:'',hub:'',sk:'',ag:'',pd:'',pk:''};
+ const tg=U.match(/(\d{1,2})[-\/. ](\d{1,2})[-\/. ](\d{4})/);
+ if(tg){
+  out.tg=tg[3]+'-'+tg[2].padStart(2,'0')+'-'+tg[1].padStart(2,'0');
+  const sebelum=U.slice(0,tg.index).split('\n').pop().replace(/[^A-Z\s]/g,' ').trim().split(/\s+/).filter(Boolean);
+  out.tl=sebelum.length?sebelum[sebelum.length-1]:'';
+ }
+ // nama: kata-kata huruf kapital di baris pertama setelah NIK, berhenti di kata kunci
+ const baris=R.split('\n').map(x=>x.trim()).filter(Boolean);
+ const kata=(baris[0]||'').toUpperCase().replace(/[^A-Z\s'.-]/g,' ').split(/\s+/).filter(Boolean);
+ const nama=[];
+ for(const k of kata){if(KW_NAMA.includes(k)||/[-\d]/.test(k)||k.length<2||nama.length>=6)break;nama.push(k)}
+ if(!nama.length&&baris[1]){const k2=baris[1].toUpperCase().replace(/[^A-Z\s'.-]/g,' ').split(/\s+/).filter(Boolean);for(const k of k2){if(KW_NAMA.includes(k)||/[-\d]/.test(k)||k.length<2||nama.length>=6)break;nama.push(k)}}
+ out.nama=nama.map(k=>k.charAt(0)+k.slice(1).toLowerCase()).join(' ');
+ out.jk=/LAKI/.test(U)?'L':/PEREMPUAN/.test(U)?'P':'';
+ const hub=[['KEPALA KELUARGA','Kepala Keluarga'],['ISTRI','Istri'],['SUAMI','Suami'],['ANAK','Anak'],['MENANTU','Menantu'],['CUCU','Cucu'],['ORANG TUA','Orang Tua'],['MERTUA','Mertua'],['FAMILI','Famili Lain']].find(([k])=>U.includes(k));
+ out.hub=hub?hub[1]:'';
+ out.sk=/BELUM\s+KAWIN/.test(U)?'Belum Menikah':/CERAI\s+HIDUP/.test(U)?'Cerai Hidup':/CERAI\s+MATI/.test(U)?'Cerai Mati':/KAWIN/.test(U)?'Menikah':'';
+ out.ag=[['KONGHUCU','Konghucu'],['KATOLIK','Katolik'],['KRISTEN','Kristen'],['ISLAM','Islam'],['HINDU','Hindu'],['BUDHA','Buddha'],['BUDDHA','Buddha']].find(([k])=>U.includes(k))?.[1]||'';
+ out.pd=[['BELUM TAMAT SD','Belum Tamat SD/Sederajat'],['TIDAK SEKOLAH','Tidak Sekolah'],['BELUM SEKOLAH','Belum Sekolah'],['STRATA III','Strata III'],['STRATA II','Strata II'],['STRATA I','Diploma IV/Strata I'],['S1','Diploma IV/Strata I'],['DIPLOMA','Akademi/Diploma III/S.Muda'],['SLTA','SLTA/Sederajat'],['SMA','SMA/SMK/MA'],['SLTP','SLTP/Sederajat'],['SMP','SMP/MTs'],['TAMAT SD','Tamat SD/Sederajat'],['SD','SD/MI']].find(([k])=>new RegExp('(^|[\\s/])'+escRe(k)+'($|[\\s/])').test(U))?.[1]||'';
+ out.pk=PEK.filter(x=>new RegExp('(^|[\\s/])'+escRe(x.toUpperCase())+'($|[\\s/])').test(U)).sort((a,b)=>b.length-a.length)[0]||'';
+ return out;
+}
+async function simpanKK(){
+ const nkk=v('kk_nkk').trim(),al=v('kk_al').trim();
+ if(!/^\d{16}$/.test(nkk))return toast('No. KK harus 16 digit');
+ let rt=S.sc.rt;
+ if(S.sc.jab==='RW'){rt=pad(v('kk_rt'));if(!v('kk_rt').trim())return toast('Isi RT')}
+ const rows=[];
+ for(let i=0;i<KK.hasil.length;i++){
+  if(!($('#kk_c'+i)||{}).checked)continue;
+  const g=k=>v('kk_'+k+i).trim();
+  const nik=g('i'),nama=g('n'),tg=g('g');
+  if(!/^\d{16}$/.test(nik))return toast('NIK baris '+(i+1)+' harus 16 digit');
+  if(!nama||!tg)return toast('Nama dan tanggal lahir wajib diisi (baris '+(i+1)+')');
+  rows.push({id:nik,nkk,hub:g('h'),nik,nama,tl:g('t'),tg,jk:g('j'),ay:'',ib:'',pk:g('p'),pd:g('d'),ag:g('a'),bn:['Tidak ada'],al,sk:g('s'),dusun:S.sc.dusun,rw:S.sc.rw,rt});
+ }
+ if(!rows.length)return toast('Tidak ada warga yang dipilih');
+ let ok=0;const gagal=[];
+ for(const r of rows){try{await api('addPend',{row:r});ok++}catch(e){gagal.push(r.nama+': '+e.message)}}
+ KK={stage:null,msg:'',hasil:[],nkk:'',alamat:'',err:''};
+ await pull();render();
+ toast(ok+' warga disimpan'+(gagal.length?', '+gagal.length+' dilewati':''));
+ if(gagal.length)alert('Dilewati:\n'+gagal.join('\n'));
+}
+
 function renDusun(id){
  const d=D.dusun.find(x=>x.id===id),nama=v('dn_'+id).trim();
  if(!nama)return toast('Nama dusun kosong');
