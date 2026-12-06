@@ -173,7 +173,7 @@ details{margin-top:14px;font-size:13px;color:var(--mu)}summary{cursor:pointer}
  .tw{overflow:visible!important}
  .print-only{display:block!important;margin-bottom:12px}
 }
-.lampbar{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}.lampgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}.lampitem{border:1px solid var(--bd);border-radius:12px;padding:8px;background:var(--card,#fff)}.lampitem img{width:100%;border-radius:8px;display:block}.lampdoc{height:110px;display:grid;place-items:center;text-align:center;border-radius:8px;background:#f1f5f9;padding:6px}.lampact{display:flex;gap:6px;justify-content:space-between;align-items:center;margin-top:6px}.appfoot{text-align:center;color:rgba(255,255,255,.85);font-size:12px;line-height:1.6;padding:18px 12px 24px;text-shadow:0 1px 2px rgba(0,0,0,.25)}.appfoot b{font-size:13px;letter-spacing:.3px}.adm .ahd{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--card);border-bottom:1px solid var(--bd);box-shadow:var(--sh)}
+.lampbar{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}.lampgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}.lampitem{border:1px solid var(--bd);border-radius:12px;padding:8px;background:var(--card,#fff)}.lampitem img{width:100%;border-radius:8px;display:block}.lampdoc{height:110px;display:grid;place-items:center;text-align:center;border-radius:8px;background:#f1f5f9;padding:6px}.lampact{display:flex;gap:6px;justify-content:space-between;align-items:center;margin-top:6px}.appfoot{text-align:center;color:#334155;font-size:12.5px;line-height:1.7;padding:18px 12px 26px;background:linear-gradient(180deg,#f8fafc,#eef2ff)}.appfoot b{font-size:14px;letter-spacing:.3px;color:#4338ca}.appfoot small{color:#6366f1;font-weight:600}.adm .ahd{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--card);border-bottom:1px solid var(--bd);box-shadow:var(--sh)}
 .burger{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;padding:0;background:var(--pra);color:var(--pr);flex:none}
 .adm .ahdt{flex:1;min-width:0}
 .adm .ahdt b{display:block;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -206,7 +206,17 @@ details{margin-top:14px;font-size:13px;color:var(--mu)}summary{cursor:pointer}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#06b6d4"/></linearGradient><linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4338ca"/><stop offset="1" stop-color="#a855f7"/></linearGradient><linearGradient id="gW" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f766e"/><stop offset="1" stop-color="#22d3ee"/></linearGradient><linearGradient id="gR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ea580c"/><stop offset="1" stop-color="#fbbf24"/></linearGradient></defs></svg>
 <div id="app"></div><div id="toast" class="toast"></div>
-<script src="firebase-config.js"></script>
+<script>
+// Konfigurasi Firebase (dari Firebase Console > Project settings > Your apps > Config)
+window.SIDUK_FIREBASE_CONFIG = {
+  apiKey: "AIzaSyABcHxw3qCmfbJn9YRjHBi20OmE7Lh30wg",
+  authDomain: "siduk-cikkid.firebaseapp.com",
+  projectId: "siduk-cikkid",
+  storageBucket: "siduk-cikkid.firebasestorage.app",
+  messagingSenderId: "205002653962",
+  appId: "1:205002653962:web:97caccd8bd75c17da3baf3"
+};
+</script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -464,10 +474,10 @@ function login(){
   </div>
   ${LM==1
     ?`<div class="fld">${ic('user')}<input id="la" placeholder="Nama akun" autocomplete="username" onkeydown="if(event.key==='Enter')$('#lp').focus()"></div>`
-    :`<p class="hint">Masuk sebagai admin untuk mengelola seluruh data desa, akun RT/RW, dan nama dusun.</p>`}
+    :''}
   <div class="fld">${ic('lock')}<input id="lp" type="password" placeholder="PIN" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"><button type="button" class="eye" onclick="pv()" aria-label="Tampilkan PIN">${ic('eye')}</button></div>
   <button class="big w" id="lb" onclick="doLogin()">Masuk ${ic('arrowIn')}</button>
-  <p class="hint" style="margin-top:12px">${URL_()?'Terhubung ke Firebase (Authentication + Firestore).':'Belum terhubung: mode demo. PIN admin demo: admin123. Akun demo RT: rt03 / PIN 1234. Akun demo RW: rw01 / PIN 1234.'}</p>
+  ${URL_()?'':'<p class="hint" style="margin-top:12px">Belum terhubung: mode demo. PIN admin demo: admin123. Akun demo RT: rt03 / PIN 1234. Akun demo RW: rw01 / PIN 1234.</p>'}
   <p class="foot">Data tersimpan di Firebase milik desa</p>
  </div></div><footer class="appfoot"><b>SIDUK Desa</b> · Sistem Informasi Data Penduduk<br>Desa Cikulak Kidul · Kec. Waled · Kab. Cirebon<br><small>Versi 6.1</small></footer>`;
 }
