@@ -173,20 +173,40 @@ details{margin-top:14px;font-size:13px;color:var(--mu)}summary{cursor:pointer}
  .tw{overflow:visible!important}
  .print-only{display:block!important;margin-bottom:12px}
 }
-.lampbar{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}.lampgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}.lampitem{border:1px solid var(--bd);border-radius:12px;padding:8px;background:var(--card,#fff)}.lampitem img{width:100%;border-radius:8px;display:block}.lampdoc{height:110px;display:grid;place-items:center;text-align:center;border-radius:8px;background:#f1f5f9;padding:6px}.lampact{display:flex;gap:6px;justify-content:space-between;align-items:center;margin-top:6px}.appfoot{text-align:center;color:rgba(255,255,255,.85);font-size:12px;line-height:1.6;padding:18px 12px 24px;text-shadow:0 1px 2px rgba(0,0,0,.25)}.appfoot b{font-size:13px;letter-spacing:.3px}</style></head><body>
+.lampbar{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}.lampgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}.lampitem{border:1px solid var(--bd);border-radius:12px;padding:8px;background:var(--card,#fff)}.lampitem img{width:100%;border-radius:8px;display:block}.lampdoc{height:110px;display:grid;place-items:center;text-align:center;border-radius:8px;background:#f1f5f9;padding:6px}.lampact{display:flex;gap:6px;justify-content:space-between;align-items:center;margin-top:6px}.appfoot{text-align:center;color:rgba(255,255,255,.85);font-size:12px;line-height:1.6;padding:18px 12px 24px;text-shadow:0 1px 2px rgba(0,0,0,.25)}.appfoot b{font-size:13px;letter-spacing:.3px}.adm .ahd{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--card);border-bottom:1px solid var(--bd);box-shadow:var(--sh)}
+.burger{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;padding:0;background:var(--pra);color:var(--pr);flex:none}
+.adm .ahdt{flex:1;min-width:0}
+.adm .ahdt b{display:block;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adm .ahdt small{color:var(--mu);font-size:12px}
+.adm .ahdr button{background:none;color:var(--mu);width:42px;height:42px;padding:0;display:grid;place-items:center;border-radius:12px}
+.drw{position:fixed;top:0;left:0;bottom:0;width:290px;max-width:86vw;background:var(--card);z-index:50;transform:translateX(-104%);transition:transform .25s ease;overflow-y:auto;padding:16px 14px calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:6px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.drw.open{transform:none}
+.drw-bg{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:45;opacity:0;pointer-events:none;transition:opacity .25s}
+.drw-bg.open{opacity:1;pointer-events:auto}
+.drwh{display:flex;align-items:center;justify-content:space-between;margin:4px 4px 10px}
+.drwh .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+.drwh button{width:38px;height:38px;padding:0;display:grid;place-items:center;border-radius:12px}
+.mg{display:flex;flex-direction:column;gap:2px;margin-bottom:8px}
+.mg>small{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);padding:10px 12px 4px;font-weight:700}
+.mg button{display:flex;flex-direction:row;align-items:center;gap:12px;width:100%;background:none;color:var(--tx);font-size:14.5px;padding:11px 12px;border-radius:12px;justify-content:flex-start;text-align:left}
+.mg button.on{background:var(--g);color:#fff}
+.mg button:hover{background:var(--pra)}
+.mg button.on:hover{background:var(--g)}
+.drwf{margin-top:auto;border-top:1px solid var(--bd);padding-top:10px}
+.adm .main{max-width:1100px;margin:0 auto;padding:18px 16px 40px}
+.kk-start{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border:2px dashed #6366f1}
+.kk-ico{width:52px;height:52px;border-radius:16px;background:var(--pra);color:var(--pr);display:grid;place-items:center;flex:none}.kk-ico svg{width:28px;height:28px}
+.kk-bar{height:6px;border-radius:6px;background:var(--bd);overflow:hidden;margin:12px 0}.kk-bar i{display:block;height:100%;width:40%;background:var(--pr);animation:kkrun 1.2s infinite linear}
+@keyframes kkrun{0%{margin-left:-40%}100%{margin-left:100%}}
+.kk-thumbs{display:flex;gap:8px;overflow-x:auto;margin-top:10px}.kk-thumb{height:90px;border-radius:10px;border:1px solid var(--bd)}
+.kk-info{background:#fef9c3;color:#713f12;padding:10px 12px;border-radius:12px;margin-top:10px;font-size:13px}
+.kk-conf{display:inline-block;padding:3px 8px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}.kk-hi{background:#dcfce7;color:#166534}.kk-md{background:#fef3c7;color:#92400e}.kk-lo{background:#fee2e2;color:#991b1b}
+.kktab td{vertical-align:top}.kktab tr.kk-warn td{background:#fffbeb}.kktab tr.kk-dup td{background:#f1f5f9;opacity:.75}
+.kk-tag{color:#991b1b;font-weight:700}.kk-cat{margin:0;padding-left:16px;font-size:12px;color:var(--mu);min-width:190px}.kk-cat li{margin:2px 0}
+</style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#06b6d4"/></linearGradient><linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4338ca"/><stop offset="1" stop-color="#a855f7"/></linearGradient><linearGradient id="gW" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f766e"/><stop offset="1" stop-color="#22d3ee"/></linearGradient><linearGradient id="gR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ea580c"/><stop offset="1" stop-color="#fbbf24"/></linearGradient></defs></svg>
 <div id="app"></div><div id="toast" class="toast"></div>
-<script>
-// Konfigurasi Firebase (dari Firebase Console > Project settings > Your apps > Config)
-window.SIDUK_FIREBASE_CONFIG = {
-  apiKey: "AIzaSyABcHxw3qCmfbJn9YRjHBi20OmE7Lh30wg",
-  authDomain: "siduk-cikkid.firebaseapp.com",
-  projectId: "siduk-cikkid",
-  storageBucket: "siduk-cikkid.firebasestorage.app",
-  messagingSenderId: "205002653962",
-  appId: "1:205002653962:web:97caccd8bd75c17da3baf3"
-};
-</script>
+<script src="firebase-config.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -204,6 +224,7 @@ DCOL=['#6366f1','#10b981','#f59e0b','#ec4899','#64748b','#cbd5e1'];
 const P={home:'M3 11l9-8 9 8M5 10v10h14V10',plus:'M12 5v14M5 12h14',list:'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',chat:'M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z',users:'M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8M23 21v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8',out:'M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9',dl:'M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3',rf:'M23 4v6h-6M1 20v-6h6M3.5 9a9 9 0 0114.9-3.4L23 10M1 14l4.6 4.4A9 9 0 0020.5 15',kk:'M3 21V9l9-6 9 6v12M9 21v-7h6v7',gift:'M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 110-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 100-5C13 2 12 7 12 7z',bell:'M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0',
 user:'M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8',lock:'M5 11h14v10H5zM8 11V7a4 4 0 018 0v4',eye:'M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12zM12 15a3 3 0 100-6 3 3 0 000 6',shield:'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z',arrowIn:'M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3',key:'M21 2l-2 2m-7.6 7.6a5.5 5.5 0 11-7.8 7.8 5.5 5.5 0 017.8-7.8zM15.5 7.5l3 3L22 7l-3-3',mIn:'M12 3v14M5 10l7 7 7-7M4 21h16',mOut:'M12 21V7M5 14l7-7 7 7M4 3h16',mArr:'M7 4l-4 4 4 4M3 8h14M17 20l4-4-4-4M21 16H7',chart:'M3 3v18h18M7 16V10M12 16V6M17 16v-4',edit:'M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z',trash:'M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6'};
 Object.assign(P,{"nDash": "M3 16a9 9 0 0 1 18 0M12 16l3.5-4M3 20h18", "nWarga": "M3 5h18v14H3z M5 18c.7-2 1.8-3 3-3s2.3 1 3 3M6 10a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M14 9h5M14 13h4", "nMutasi": "M7 4l-4 4 4 4M3 8h14M17 20l4-4-4-4M21 16H7", "nRekap": "M4 4h16v16H4zM8 16v-4M12 16V8M16 16v-6", "nAduan": "M3 10v4a1 1 0 0 0 1 1h2l5 4V5L6 9H4a1 1 0 0 0-1 1zM16 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12", "nAkun": "M12 21s-7-6-7-11.5a7 7 0 0 1 14 0C19 15 12 21 12 21zM9.5 9.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0", "nImpor": "M12 3v12M7.5 7.5L12 3l4.5 4.5M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4", "nLog": "M3 12a9 9 0 1 0 2.6-6.4L3 8M3 3v5h5M12 7v5l3 2", "nPeristiwa": "M4 5h16v15H4zM4 10h16M9 3v4M15 3v4", "nLahir": "M8.5 8a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0M5 21c0-4 3-6.5 7-6.5S19 17 19 21", "nWafat": "M12 3v18M7 8h10M8 21h8", "nNikah": "M4 12a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M10 12a5 5 0 1 0 10 0a5 5 0 1 0 -10 0", "nCerai": "M3 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M13 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M12 6l-1.5 4 3 2-1.5 4", "nTambah": "M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M12 8v8M8 12h8"});
+Object.assign(P,{nMenu:'M4 6h16M4 12h16M4 18h16',nClose:'M6 6l12 12M18 6L6 18'});
 const ic=n=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${P[n]}"/></svg>`;
 const KEY='siduk_v3',$=s=>document.querySelector(s),v=id=>(($('#'+id))||{}).value||'',pad=s=>String(s).trim().padStart(2,'0');
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -625,13 +646,33 @@ function lampHTML(id){
 }
 
 /* ----- Admin ----- */
+let MENU=false;
+function menuAdm(o){
+ MENU=o;
+ document.querySelector('.drw')?.classList.toggle('open',o);
+ document.querySelector('.drw-bg')?.classList.toggle('open',o);
+}
+function gotoAdm(k){T=k;MENU=false;render();window.scrollTo(0,0)}
 function admin(){
  const ab=D.aduan.filter(a=>a.status==='Baru').length;
  const ttl={dash:'Dashboard',data:'Data Warga',mutasi:'Mutasi Penduduk',peristiwa:'Peristiwa Penting',rekap:'Rekap',aduan:'Pengaduan',akun:'Dusun & Akun RT/RW',log:'Riwayat Perubahan',impor:'Impor Data Warga'}[T]||'Dashboard';
  const b=({dash,data:dataAdmin,mutasi:mutasiAdmin,peristiwa:peristiwaPage,rekap:rekapAdmin,aduan:aduanAdmin,akun:akunAdmin,log:logAdmin,impor:imporAdmin})[T]||dash;
- const nv=[['dash','Dashboard','nDash'],['data','Data Warga','nWarga'],['mutasi','Mutasi','nMutasi'],['peristiwa','Peristiwa','nPeristiwa'],['rekap','Rekap','nRekap'],['aduan','Pengaduan'+(ab?` (${ab})`:''),'nAduan'],['akun','Dusun & Akun','nAkun'],['impor','Impor Data','nImpor'],['log','Riwayat','nLog']];
- return`<div class="ad"><aside><div class="brand">${logoHTML(38)}<span>SIDUK</span></div><div class="nav">${nav(nv,T)}</div></aside>
- <div>${head(ttl,'Admin Desa · data terpusat',`<button onclick="refresh()" title="Muat ulang">${ic('rf')}</button><button onclick="out()" title="Keluar">${ic('out')}</button>`)}<div class="main">${b()}</div></div></div>`;
+ const grup=[
+  ['Utama',[['dash','Dashboard','nDash'],['data','Data Warga','nWarga'],['mutasi','Mutasi','nMutasi'],['peristiwa','Peristiwa Penting','nPeristiwa'],['rekap','Rekap','nRekap']]],
+  ['Layanan',[['aduan','Pengaduan'+(ab?` (${ab})`:''),'nAduan']]],
+  ['Pengelolaan',[['akun','Dusun & Akun RT/RW','nAkun'],['impor','Impor Data','nImpor'],['log','Riwayat','nLog']]]
+ ];
+ const menu=grup.map(([g,items])=>`<div class="mg"><small>${g}</small>${items.map(([k,l,i])=>`<button class="${T===k?'on':''}" onclick="gotoAdm('${k}')">${ic(i)}<span>${l}</span></button>`).join('')}</div>`).join('');
+ return`<div class="adm">
+  <header class="ahd"><button class="burger" onclick="menuAdm(true)" aria-label="Buka menu">${ic('nMenu')}</button><div class="ahdt"><b>${esc(ttl)}</b><small>Admin Desa · data terpusat</small></div><div class="ahdr"><button onclick="refresh()" title="Muat ulang">${ic('rf')}</button></div></header>
+  <div class="drw-bg${MENU?' open':''}" onclick="menuAdm(false)"></div>
+  <aside class="drw${MENU?' open':''}" aria-label="Menu admin">
+   <div class="drwh"><div class="brand">${logoHTML(38)}<span>SIDUK</span></div><button class="sec sm" onclick="menuAdm(false)" aria-label="Tutup menu">${ic('nClose')}</button></div>
+   ${menu}
+   <div class="drwf"><div class="mg"><button onclick="out()">${ic('out')}<span>Keluar</span></button></div>${pill()}</div>
+  </aside>
+  <div class="main">${b()}</div>
+ </div>`;
 }
 let AUD=null;
 async function loadAud(){try{const j=await api('audit');AUD=j.audit||[];render()}catch(e){AUD=[];toast('Riwayat gagal dimuat: '+e.message);render()}}
@@ -1021,100 +1062,207 @@ function simpanEditPend(){
  const {id:_a,nik:_b,dusun:_c,rw:_d,rt:_e,...rest}=row;
  aksi('updPend',{id:EDIT.id,row:rest},'Data warga diperbarui');
 }
-/* ===== Daftar warga dari foto KK ===== */
-let KK={stage:null,msg:'',hasil:[],nkk:'',alamat:'',err:''};
+/* ===== Daftar warga dari foto KK (v2) =====
+   Pra-proses adaptif, dua varian pembacaan, validasi NIK, koreksi kamus, dan catatan keyakinan. */
+let KK={stage:null,msg:'',hasil:[],nkk:'',alamat:'',err:'',thumbs:[],rata:0,ada:0};
 const KW_NAMA=['LAKI','PEREMPUAN','ISLAM','KRISTEN','KATOLIK','HINDU','BUDHA','BUDDHA','KONGHUCU','KAWIN','BELUM','CERAI','HIDUP','MATI','KEPALA','KELUARGA','ISTRI','SUAMI','ANAK','MENANTU','CUCU','ORANG','TUA','MERTUA','FAMILI','LAIN','SD','SMP','SMA','SLTA','SLTP','S1','D3','TAMAT','TIDAK','PELAJAR','PETANI','KARYAWAN','WIRASWASTA','MENGURUS','RUMAH','TANGGA','WNI','WNA','NAMA','TEMPAT','TANGGAL','LAHIR','AGAMA','PENDIDIKAN','PEKERJAAN','SEKOLAH','SWASTA','PNS','BURUH','GURU'];
 const escRe=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const kkNorm=s=>String(s).toUpperCase().replace(/\//g,' ').replace(/[^A-Z0-9\s'.\-]/g,' ').replace(/\s+/g,' ').trim();
+function kkLev(a,b){
+ if(a===b)return 0;const m=a.length,n=b.length;if(!m)return n;if(!n)return m;
+ let p=Array.from({length:n+1},(_,j)=>j);
+ for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}
+ return p[n];
+}
+// cari entri kamus di dalam teks; toleran salah baca. Entri yang lebih panjang lebih diutamakan.
+function kkCari(teks,daftar){
+ const T=kkNorm(teks).split(' ');let best='',skor=1e9;
+ for(const item of daftar){
+  const t=kkNorm(item),n=t.split(' ').length,maks=t.length<=4?0:(t.length<=8?1:2);
+  for(let i=0;i+n<=T.length;i++){
+   const d=kkLev(T.slice(i,i+n).join(' '),t);
+   if(d<=maks){const s=d*100-t.length;if(s<skor){skor=s;best=item}}
+  }
+ }
+ return best;
+}
+const HUB_KK=[['KEPALA KELUARGA','Kepala Keluarga'],['ISTRI','Istri'],['SUAMI','Suami'],['ANAK','Anak'],['MENANTU','Menantu'],['CUCU','Cucu'],['ORANG TUA','Orang Tua'],['MERTUA','Mertua'],['FAMILI LAIN','Famili Lain']];
+const SK_KK=[['BELUM KAWIN','Belum Menikah'],['CERAI HIDUP','Cerai Hidup'],['CERAI MATI','Cerai Mati'],['KAWIN','Menikah']];
+const PEND_KK=[['BELUM TAMAT SD','Belum Tamat SD/Sederajat'],['TAMAT SD','Tamat SD/Sederajat'],['SLTA','SLTA/Sederajat'],['SMA','SMA/SMK/MA'],['SMK','SMA/SMK/MA'],['SLTP','SLTP/Sederajat'],['SMP','SMP/MTs'],['DIPLOMA','Akademi/Diploma III/S.Muda'],['STRATA I','Diploma IV/Strata I'],['S1','Diploma IV/Strata I'],['STRATA II','Strata II'],['S2','Strata II'],['STRATA III','Strata III'],['S3','Strata III'],['BELUM SEKOLAH','Belum Sekolah'],['TIDAK SEKOLAH','Tidak Sekolah'],['SD','SD/MI']];
+const AG_KK=[['KONGHUCU','Konghucu'],['KATOLIK','Katolik'],['KRISTEN','Kristen'],['ISLAM','Islam'],['HINDU','Hindu'],['BUDHA','Buddha'],['BUDDHA','Buddha']];
+const map1=(hasil,tabel)=>{const k=kkCari(hasil,tabel.map(x=>x[0]));const e=tabel.find(x=>x[0]===k);return e?e[1]:''};
+
+function kkNikInfo(nik){
+ const dd=+nik.slice(6,8),mm=+nik.slice(8,10),yy=+nik.slice(10,12);
+ const dayN=dd>40?dd-40:dd;
+ const curYY=new Date().getFullYear()%100,yyyy=(yy>curYY?1900:2000)+yy;
+ const ok=dayN>=1&&dayN<=31&&mm>=1&&mm<=12;
+ return{jk:dd>40?'P':'L',tg:ok?yyyy+'-'+String(mm).padStart(2,'0')+'-'+String(dayN).padStart(2,'0'):''};
+}
+function kkBiner(c){
+ const w=c.width,h=c.height,g=c.getContext('2d'),d=g.getImageData(0,0,w,h),a=d.data;
+ const gray=new Float32Array(w*h);
+ for(let i=0,p=0;i<a.length;i+=4,p++)gray[p]=0.3*a[i]+0.59*a[i+1]+0.11*a[i+2];
+ const I=new Float64Array((w+1)*(h+1));
+ for(let y=1;y<=h;y++){let row=0;for(let x=1;x<=w;x++){row+=gray[(y-1)*w+(x-1)];I[y*(w+1)+x]=I[(y-1)*(w+1)+x]+row}}
+ const r=Math.max(8,Math.round(w/60)),C=12;
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+  const x1=Math.max(0,x-r),x2=Math.min(w-1,x+r),y1=Math.max(0,y-r),y2=Math.min(h-1,y+r);
+  const area=(x2-x1+1)*(y2-y1+1);
+  const s=I[(y2+1)*(w+1)+(x2+1)]-I[y1*(w+1)+(x2+1)]-I[(y2+1)*(w+1)+x1]+I[y1*(w+1)+x1];
+  const v=gray[y*w+x]*area<s-C*area?0:255;const k=(y*w+x)*4;a[k]=a[k+1]=a[k+2]=v;
+ }
+ g.putImageData(d,0,0);return c;
+}
+function kkSiapkanFoto(file){
+ return new Promise((res,rej)=>{
+  const url=URL.createObjectURL(file),img=new Image();
+  img.onload=()=>{
+   const sc=Math.min(2000/Math.max(img.width,img.height),Math.max(1,1400/Math.max(img.width,img.height)));
+   const w=Math.round(img.width*sc),h=Math.round(img.height*sc);
+   const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');
+   g.fillStyle='#fff';g.fillRect(0,0,w,h);g.drawImage(img,0,0,w,h);
+   const d=g.getImageData(0,0,w,h),a=d.data;
+   for(let i=0;i<a.length;i+=4){const y=0.3*a[i]+0.59*a[i+1]+0.11*a[i+2];const z=Math.max(0,Math.min(255,(y-128)*1.4+128));a[i]=a[i+1]=a[i+2]=z}
+   g.putImageData(d,0,0);URL.revokeObjectURL(url);res(c);
+  };
+  img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('foto tidak bisa dibaca'))};
+  img.src=url;
+ });
+}
+function kkSalinan(c){const n=document.createElement('canvas');n.width=c.width;n.height=c.height;n.getContext('2d').drawImage(c,0,0);return n}
+function muatTesseract(){
+ if(window.Tesseract)return Promise.resolve();
+ return new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';s.onload=()=>res();s.onerror=()=>rej(new Error('pembaca teks tidak bisa dimuat, cek koneksi internet'));document.head.appendChild(s)});
+}
 function panelKK(){
- if(KK.stage===null)return`<div class="card" style="border:2px dashed #6366f1;text-align:center"><h2>Daftar dari Foto KK</h2><small style="color:var(--mu)">Cukup foto atau scan KK. Data keluarga dan semua anggotanya dibaca otomatis, lalu Anda periksa sebelum disimpan.</small><div style="margin-top:12px"><button onclick="KK.stage='pilih';KK.err='';render()">${ic('plus')} Mulai dari foto KK</button></div></div>`;
- if(KK.stage==='pilih')return`<div class="card" style="border:2px solid #6366f1"><h2>Pilih Foto KK</h2><small style="color:var(--mu)">Bisa lebih dari satu foto jika KK terdiri dari beberapa halaman. Foto yang terang dan tidak miring akan lebih akurat.</small><input type="file" id="kk_file" accept="image/*" multiple style="margin-top:12px"><div class="row3" style="margin-top:12px"><button onclick="bacaKKDariInput()">${ic('eye')} Baca KK</button><button class="sec" onclick="batalKK()">Batal</button></div>${KK.err?`<p class="empty" style="color:#b91c1c;margin-top:10px">${esc(KK.err)}</p>`:''}</div>`;
- if(KK.stage==='proses')return`<div class="card" style="border:2px solid #6366f1"><h2>Membaca KK...</h2><p id="kk_msg" style="color:var(--mu)">${esc(KK.msg)}</p></div>`;
- // review
- const baris=KK.hasil.map((h,i)=>`<tr><td><input type="checkbox" id="kk_c${i}" ${h.nik.length===16?'checked':''}></td><td><input id="kk_i${i}" value="${esc(h.nik)}" maxlength="16" style="min-width:150px"></td><td><input id="kk_n${i}" value="${esc(h.nama)}" style="min-width:150px"></td><td><select id="kk_j${i}"><option value="L" ${h.jk==='L'?'selected':''}>L</option><option value="P" ${h.jk==='P'?'selected':''}>P</option></select></td><td><input id="kk_t${i}" value="${esc(h.tl)}" style="min-width:110px"></td><td><input id="kk_g${i}" type="date" value="${esc(h.tg)}"></td><td><select id="kk_h${i}">${opt(HUB,h.hub)}</select></td><td><select id="kk_s${i}">${opt(SK,h.sk||'Belum Menikah')}</select></td><td><select id="kk_a${i}">${opt(AG,h.ag)}</select></td><td><select id="kk_p${i}">${opt(PEK,h.pk)}</select></td><td><select id="kk_d${i}">${opt(PEND,h.pd)}</select></td></tr>`).join('');
- return`<div class="card" style="border:2px solid #6366f1"><h2>Periksa Hasil Baca KK</h2><small style="color:var(--mu)">Centang warga yang akan disimpan. Perbaiki yang salah sebelum menyimpan, karena pembacaan foto tidak selalu sempurna.</small>
+ if(KK.stage===null)return`<div class="card kk-start"><div class="kk-ico">${ic('nWarga')}</div><div><h2>Daftar dari Foto KK</h2><small style="color:var(--mu)">Foto atau scan KK. Sistem membaca NKK, alamat, dan seluruh anggota, lalu Anda memeriksa hasilnya sebelum disimpan.</small></div><div><button onclick="KK.stage='pilih';KK.err='';render()">${ic('plus')} Mulai dari foto KK</button></div></div>`;
+ if(KK.stage==='pilih')return`<div class="card" style="border:2px solid #6366f1"><h2>Pilih Foto KK</h2><small style="color:var(--mu)">Bisa lebih dari satu halaman. Foto yang terang, lurus, dan tidak terpotong memberi hasil paling akurat.</small><input type="file" id="kk_file" accept="image/*" multiple style="margin-top:12px"><div class="row3" style="margin-top:12px"><button onclick="bacaKKDariInput()">${ic('eye')} Baca KK</button><button class="sec" onclick="batalKK()">Batal</button></div>${KK.err?`<p class="empty" style="color:#b91c1c;margin-top:10px">${esc(KK.err)}</p>`:''}</div>`;
+ if(KK.stage==='proses')return`<div class="card" style="border:2px solid #6366f1"><h2>Membaca KK...</h2><div class="kk-bar"><i></i></div><p id="kk_msg" style="color:var(--mu)">${esc(KK.msg)}</p><small style="color:var(--mu)">Proses bisa 20 sampai 60 detik per halaman.</small></div>`;
+ return kkReview();
+}
+function kkSel(id,daftar,cur){return`<select id="${id}"><option value="">— pilih —</option>${daftar.map(x=>`<option ${x===cur?'selected':''}>${esc(x)}</option>`).join('')}</select>`}
+function kkBadge(c){const k=c>=80?'hi':c>=60?'md':'lo';return`<span class="kk-conf kk-${k}">${c}%</span>`}
+function kkReview(){
+ const ada=KK.ada?`<div class="kk-info">KK ini sudah ada di data dengan ${KK.ada} anggota. Menyimpan akan menambah anggota baru ke KK tersebut.</div>`:'';
+ const thumbs=KK.thumbs.map(u=>`<img src="${u}" class="kk-thumb" alt="Foto KK">`).join('');
+ const baris=KK.hasil.map((h,i)=>{
+  const catatan=h.catatan.length?h.catatan.map(x=>`<li>${esc(x)}</li>`).join(''):'<li>Lengkap</li>';
+  return`<tr class="${h.dup?'kk-dup':h.conf<60?'kk-warn':''}"><td><input type="checkbox" id="kk_c${i}" ${h.dup?'disabled':''} ${h.cek?'checked':''}></td><td>${kkBadge(h.conf)}</td><td><input id="kk_i${i}" value="${esc(h.nik)}" maxlength="16" style="min-width:150px">${h.dup?'<br><small class="kk-tag">Sudah terdaftar</small>':''}</td><td><input id="kk_n${i}" value="${esc(h.nama)}" style="min-width:150px"></td><td><select id="kk_j${i}"><option value="L" ${h.jk==='L'?'selected':''}>L</option><option value="P" ${h.jk==='P'?'selected':''}>P</option></select></td><td><input id="kk_t${i}" value="${esc(h.tl)}" style="min-width:110px"></td><td><input id="kk_g${i}" type="date" value="${esc(h.tg)}"></td><td>${kkSel('kk_h'+i,HUB,h.hub)}</td><td>${kkSel('kk_s'+i,SK,h.sk)}</td><td>${kkSel('kk_a'+i,AG,h.ag)}</td><td>${kkSel('kk_p'+i,PEK,h.pk)}</td><td>${kkSel('kk_d'+i,PEND,h.pd)}</td><td><ul class="kk-cat">${catatan}</ul></td></tr>`;
+ }).join('');
+ return`<div class="card" style="border:2px solid #6366f1"><h2>Periksa Hasil Baca KK</h2>
+  <small style="color:var(--mu)">Keyakinan pembacaan rata-rata ${KK.rata}%. Baris berwarna perlu diperiksa lebih teliti. Tanggal lahir dan jenis kelamin diperiksa silang dengan NIK.</small>
+  ${ada}<div class="kk-thumbs">${thumbs}</div>
   <div class="g" style="margin-top:12px"><div><label>No. KK *</label><input id="kk_nkk" value="${esc(KK.nkk)}" maxlength="16" inputmode="numeric"></div><div><label>Alamat</label><input id="kk_al" value="${esc(KK.alamat)}"></div>${S.sc.jab==='RW'?`<div><label>RT *</label><input id="kk_rt" maxlength="3" inputmode="numeric" placeholder="01"></div>`:''}</div>
-  ${KK.hasil.length?`<div class="tw" style="margin-top:12px"><table><tr><th>Simpan</th><th>NIK</th><th>Nama</th><th>JK</th><th>Tempat lahir</th><th>Tgl lahir</th><th>Hubungan</th><th>Status kawin</th><th>Agama</th><th>Pekerjaan</th><th>Pendidikan</th></tr>${baris}</table></div>`:'<p class="empty" style="margin-top:12px">Tidak ada anggota keluarga yang terbaca. Coba foto yang lebih jelas.</p>'}
+  ${KK.hasil.length?`<div class="tw" style="margin-top:12px"><table class="kktab"><tr><th>Simpan</th><th>Yakin</th><th>NIK</th><th>Nama</th><th>JK</th><th>Tempat lahir</th><th>Tgl lahir</th><th>Hubungan</th><th>Status kawin</th><th>Agama</th><th>Pekerjaan</th><th>Pendidikan</th><th>Catatan</th></tr>${baris}</table></div>`:'<p class="empty" style="margin-top:12px">Tidak ada anggota keluarga yang terbaca. Coba foto yang lebih jelas atau terang.</p>'}
   <div class="row3" style="margin-top:14px"><button onclick="simpanKK()">${ic('plus')} Simpan warga terpilih</button><button class="sec" onclick="batalKK()">Batal</button></div></div>`;
 }
-function batalKK(){KK={stage:null,msg:'',hasil:[],nkk:'',alamat:'',err:''};render()}
+function batalKK(){KK.thumbs.forEach(u=>{try{URL.revokeObjectURL(u)}catch(e){}});KK={stage:null,msg:'',hasil:[],nkk:'',alamat:'',err:'',thumbs:[],rata:0,ada:0};render()}
 function bacaKKDariInput(){
  const f=[...(($('#kk_file')||{}).files||[])];
  if(!f.length)return toast('Pilih foto KK dulu');
  bacaKK(f);
 }
-function muatTesseract(){
- if(window.Tesseract)return Promise.resolve();
- return new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';s.onload=()=>res();s.onerror=()=>rej(new Error('pembaca teks tidak bisa dimuat, cek koneksi internet'));document.head.appendChild(s)});
-}
-function skalaKK(file){
- return new Promise((res,rej)=>{
-  const url=URL.createObjectURL(file),img=new Image();
-  img.onload=()=>{
-   const sc=Math.min(1,2200/Math.max(img.width,img.height)),w=Math.round(img.width*sc),h=Math.round(img.height*sc);
-   const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.drawImage(img,0,0,w,h);
-   const d=g.getImageData(0,0,w,h),a=d.data;
-   for(let i=0;i<a.length;i+=4){const y=0.3*a[i]+0.59*a[i+1]+0.11*a[i+2];const z=Math.max(0,Math.min(255,(y-128)*1.5+128));a[i]=a[i+1]=a[i+2]=z}
-   g.putImageData(d,0,0);URL.revokeObjectURL(url);res(c)};
-  img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('foto tidak bisa dibaca'))};
-  img.src=url;
- });
-}
 async function bacaKK(files){
- KK={stage:'proses',msg:'Menyiapkan pembaca teks...',hasil:[],nkk:'',alamat:'',err:''};render();
+ const thumbs=files.map(f=>URL.createObjectURL(f));
+ KK={stage:'proses',msg:'Menyiapkan pembaca teks...',hasil:[],nkk:'',alamat:'',err:'',thumbs,rata:0,ada:0};render();
  try{
   await muatTesseract();
-  const worker=await Tesseract.createWorker('ind',1,{logger:m=>{if(m.status==='recognizing text'){const el=$('#kk_msg');if(el)el.textContent='Membaca teks '+Math.round((m.progress||0)*100)+'%'}}});
-  let teks='';
-  for(const f of files){const c=await skalaKK(f);const r=await worker.recognize(c);teks+='\n'+r.data.text}
+  const worker=await Tesseract.createWorker('ind',1,{logger:m=>{if(m.status==='recognizing text'){const el=$('#kk_msg');if(el)el.textContent=KK.msg+' · '+Math.round((m.progress||0)*100)+'%'}}});
+  const semua=[];
+  for(let fi=0;fi<files.length;fi++){
+   const asli=await kkSiapkanFoto(files[fi]);
+   const varian=[{nama:'biner',c:kkBiner(kkSalinan(asli)),psm:'6'},{nama:'abu',c:asli,psm:'4'}];
+   let terbaik=null;
+   for(let vi=0;vi<varian.length;vi++){
+    KK.msg='Foto '+(fi+1)+'/'+files.length+' · pembacaan '+(vi+1)+'/'+varian.length;
+    await worker.setParameters({tessedit_pageseg_mode:varian[vi].psm,preserve_interword_spaces:'1'});
+    const r=await worker.recognize(varian[vi].c);
+    const lines=(r.data.lines||[]).map(l=>({text:l.text,confidence:l.confidence}));
+    if(!terbaik||(r.data.confidence||0)>terbaik.conf)terbaik={conf:r.data.confidence||0,lines};
+   }
+   semua.push(...terbaik.lines);
+  }
   await worker.terminate();
-  const hasil=parseKK(teks);
-  KK={stage:'review',msg:'',hasil:hasil.hasil,nkk:hasil.nkk,alamat:hasil.alamat,err:''};render();
+  const hasil=parseKK(semua);
+  const nikAda=new Set(D.pend.map(p=>p.nik));
+  hasil.hasil.forEach(h=>{if(nikAda.has(h.nik)){h.dup=true;h.cek=false;h.catatan.push('NIK sudah terdaftar di aplikasi')}});
+  hasil.ada=hasil.nkk?D.pend.filter(p=>p.nkk===hasil.nkk).length:0;
+  KK={stage:'review',msg:'',hasil:hasil.hasil,nkk:hasil.nkk,alamat:hasil.alamat,err:'',thumbs,rata:hasil.rata,ada:hasil.ada};
+  render();
   if(!hasil.nkk)toast('No. KK tidak terbaca, isi manual');
  }catch(e){
-  KK={stage:'pilih',msg:'',hasil:[],nkk:'',alamat:'',err:'Gagal membaca foto: '+(e.message||e)+'. Pastikan internet aktif dan foto jelas.'};render();
+  thumbs.forEach(u=>{try{URL.revokeObjectURL(u)}catch(x){}});
+  KK={stage:'pilih',msg:'',hasil:[],nkk:'',alamat:'',err:'Gagal membaca foto: '+(e.message||e)+'. Pastikan internet aktif dan foto jelas.',thumbs:[],rata:0,ada:0};render();
  }
 }
-function parseKK(teks){
- const flat=String(teks).replace(/\r/g,'').replace(/[ \t]+/g,' ');
- const up=flat.toUpperCase();
- const nkkM=up.match(/(?:NO\.?\s*KK|NOMOR\s*KK|KK\s*NO\.?)[^0-9]{0,15}(\d{16})/)||up.match(/\b(\d{16})\b/);
- const nkk=nkkM?nkkM[1]:'';
- const alM=flat.match(/ALAMAT[^\n]*?:?\s*([^\n]{3,})/i);
- const alamat=alM?alM[1].replace(/\s+/g,' ').trim():'';
- const re=/\b(\d{16})\b/g;let m;const pos=[];
- while((m=re.exec(up))){if(m[1]!==nkk)pos.push({nik:m[1],at:m.index,end:m.index+16})}
- const seen={};const list=pos.filter(x=>seen[x.nik]?false:(seen[x.nik]=1));
- const hasil=list.map((x,i)=>{
-  const akhir=i+1<list.length?list[i+1].at:flat.length;
-  const blokR=flat.slice(x.end,akhir).slice(0,700);
-  return{nik:x.nik,...parseBlokKK(blokR)};
+function parseKK(lines){
+ const L=lines.map(x=>({t:String(x.text||'').replace(/\s+/g,' ').trim(),c:Math.round(Number(x.confidence)||0)})).filter(x=>x.t);
+ const rata=L.length?Math.round(L.reduce((a,x)=>a+x.c,0)/L.length):0;
+ const tn=t=>t.replace(/O/g,'0').replace(/[Il|]/g,'1');
+ const nikPos=[];
+ L.forEach((x,i)=>{for(const m of tn(x.t).matchAll(/\b\d{16}\b/g))nikPos.push({i,nik:m[0],pos:m.index+16})});
+ // NKK: angka 16 digit pada baris yang memuat kata KK, bukan NIK anggota
+ let nkk='';
+ for(const x of L){if(/\bKK\b|NO\.?\s*KK/i.test(x.t)){const m=tn(x.t).match(/\b\d{16}\b/);if(m){nkk=m[0];break}}}
+ const nikSet=new Set(nikPos.map(x=>x.nik));
+ const alLine=L.find(x=>/ALAMAT/i.test(x.t));
+ const alamat=alLine?alLine.t.replace(/^.*?ALAMAT\s*:?\s*/i,'').trim():'';
+ // satu entri per NIK unik
+ const seen={};const uniq=nikPos.filter(x=>x.nik!==nkk&&!seen[x.nik]&&(seen[x.nik]=1));
+ const hasil=uniq.map((x,k)=>{
+  const nxt=uniq[k+1];
+  const awal=x.pos;
+  const potongan=[];
+  const barisSendiri=L[x.i].t.slice(awal, nxt&&nxt.i===x.i?nxt.pos-16:undefined);
+  potongan.push(barisSendiri);
+  const akhirBaris=nxt?nxt.i:L.length;
+  for(let i=x.i+1;i<akhirBaris;i++)potongan.push(L[i].t);
+  const conf=(()=>{const idx=[x.i];for(let i=x.i+1;i<akhirBaris;i++)idx.push(i);return Math.round(idx.reduce((a,i)=>a+L[i].c,0)/idx.length)})();
+  const parsed=parseBlokKK(potongan,x.nik);
+  return{nik:x.nik,conf,...parsed,dup:false,cek:false};
  });
- return{nkk,alamat,hasil};
+ hasil.forEach(h=>{h.cek=h.nik.length===16&&!!h.nama&&h.conf>=40});
+ return{nkk,alamat,hasil,rata,ada:0};
 }
-function parseBlokKK(R){
- const U=R.toUpperCase();
- const out={nama:'',tl:'',tg:'',jk:'',hub:'',sk:'',ag:'',pd:'',pk:''};
- const tg=U.match(/(\d{1,2})[-\/. ](\d{1,2})[-\/. ](\d{4})/);
- if(tg){
-  out.tg=tg[3]+'-'+tg[2].padStart(2,'0')+'-'+tg[1].padStart(2,'0');
-  const sebelum=U.slice(0,tg.index).split('\n').pop().replace(/[^A-Z\s]/g,' ').trim().split(/\s+/).filter(Boolean);
-  out.tl=sebelum.length?sebelum[sebelum.length-1]:'';
+function parseBlokKK(bl,nik){
+ const baris=bl.map(s=>s.replace(/\s+/g,' ').trim()).filter(Boolean);
+ const U=baris.join('\n').toUpperCase();
+ const catatan=[];
+ let tgOCR='',tlOCR='';
+ const dm=U.match(/([0-9OIl]{1,2})[-\/. ]([0-9OIl]{1,2})[-\/. ]([0-9OIl]{4})/);
+ if(dm){
+  const f=s=>s.replace(/O/g,'0').replace(/[Il]/g,'1');
+  const d=f(dm[1]),m=f(dm[2]),y=f(dm[3]);
+  if(+d>=1&&+d<=31&&+m>=1&&+m<=12)tgOCR=y+'-'+m.padStart(2,'0')+'-'+d.padStart(2,'0');
+  const lineDate=U.split('\n').find(l=>l.includes(dm[0]))||'';
+  const sebelum=lineDate.slice(0,lineDate.indexOf(dm[0])).replace(/[^A-Z\s]/g,' ').trim().split(/\s+/).filter(w=>w.length>=3);
+  tlOCR=sebelum.length?sebelum[sebelum.length-1]:'';
  }
- // nama: kata-kata huruf kapital di baris pertama setelah NIK, berhenti di kata kunci
- const baris=R.split('\n').map(x=>x.trim()).filter(Boolean);
- const kata=(baris[0]||'').toUpperCase().replace(/[^A-Z\s'.-]/g,' ').split(/\s+/).filter(Boolean);
- const nama=[];
- for(const k of kata){if(KW_NAMA.includes(k)||/[-\d]/.test(k)||k.length<2||nama.length>=6)break;nama.push(k)}
- if(!nama.length&&baris[1]){const k2=baris[1].toUpperCase().replace(/[^A-Z\s'.-]/g,' ').split(/\s+/).filter(Boolean);for(const k of k2){if(KW_NAMA.includes(k)||/[-\d]/.test(k)||k.length<2||nama.length>=6)break;nama.push(k)}}
- out.nama=nama.map(k=>k.charAt(0)+k.slice(1).toLowerCase()).join(' ');
- out.jk=/LAKI/.test(U)?'L':/PEREMPUAN/.test(U)?'P':'';
- const hub=[['KEPALA KELUARGA','Kepala Keluarga'],['ISTRI','Istri'],['SUAMI','Suami'],['ANAK','Anak'],['MENANTU','Menantu'],['CUCU','Cucu'],['ORANG TUA','Orang Tua'],['MERTUA','Mertua'],['FAMILI','Famili Lain']].find(([k])=>U.includes(k));
- out.hub=hub?hub[1]:'';
- out.sk=/BELUM\s+KAWIN/.test(U)?'Belum Menikah':/CERAI\s+HIDUP/.test(U)?'Cerai Hidup':/CERAI\s+MATI/.test(U)?'Cerai Mati':/KAWIN/.test(U)?'Menikah':'';
- out.ag=[['KONGHUCU','Konghucu'],['KATOLIK','Katolik'],['KRISTEN','Kristen'],['ISLAM','Islam'],['HINDU','Hindu'],['BUDHA','Buddha'],['BUDDHA','Buddha']].find(([k])=>U.includes(k))?.[1]||'';
- out.pd=[['BELUM TAMAT SD','Belum Tamat SD/Sederajat'],['TIDAK SEKOLAH','Tidak Sekolah'],['BELUM SEKOLAH','Belum Sekolah'],['STRATA III','Strata III'],['STRATA II','Strata II'],['STRATA I','Diploma IV/Strata I'],['S1','Diploma IV/Strata I'],['DIPLOMA','Akademi/Diploma III/S.Muda'],['SLTA','SLTA/Sederajat'],['SMA','SMA/SMK/MA'],['SLTP','SLTP/Sederajat'],['SMP','SMP/MTs'],['TAMAT SD','Tamat SD/Sederajat'],['SD','SD/MI']].find(([k])=>new RegExp('(^|[\\s/])'+escRe(k)+'($|[\\s/])').test(U))?.[1]||'';
- out.pk=PEK.filter(x=>new RegExp('(^|[\\s/])'+escRe(x.toUpperCase())+'($|[\\s/])').test(U)).sort((a,b)=>b.length-a.length)[0]||'';
- return out;
+ const info=kkNikInfo(nik);
+ const jkOCR=kkCari(U,['LAKI-LAKI','PEREMPUAN']);
+ let tg=info.tg||tgOCR;
+ if(info.tg&&tgOCR&&info.tg!==tgOCR)catatan.push('Tgl lahir dipakai dari NIK (foto terbaca '+tgOCR+')');
+ if(!info.tg&&tgOCR)catatan.push('Tgl lahir dari foto, periksa NIK');
+ if(!info.tg&&!tgOCR)catatan.push('Tgl lahir tidak terbaca');
+ const jk=info.jk;
+ if(jkOCR){const jkO=jkOCR==='PEREMPUAN'?'P':'L';if(jkO!==jk)catatan.push('Jenis kelamin dari NIK dipakai');}
+ const tl=tlOCR?tlOCR.charAt(0)+tlOCR.slice(1).toLowerCase():'';
+ // nama: kata kapital pada baris NIK, berhenti di kata kunci atau angka
+ const kataDari=s=>{const out=[];for(const k of s.toUpperCase().replace(/[^A-Z\s'.\-]/g,' ').split(/\s+/).filter(Boolean)){if(KW_NAMA.includes(k)||/[-\d]/.test(k)||k.length<2||out.length>=6)break;out.push(k)}return out};
+ let nk=kataDari(baris[0]||'');
+ if(!nk.length&&baris[1])nk=kataDari(baris[1]);
+ const nama=nk.map(k=>k.charAt(0)+k.slice(1).toLowerCase()).join(' ');
+ if(!nama)catatan.push('Nama tidak terbaca');
+ const hub=map1(U,HUB_KK),sk=map1(U,SK_KK),ag=kkCari(U,AG_KK.map(x=>x[0]));
+ const agV=AG.find(x=>x.toUpperCase()===(AG_KK.find(x=>x[0]===ag)||[])[1]?.toUpperCase())||'';
+ const pk=kkCari(U,PEK),pd=map1(U,PEND_KK);
+ if(!hub)catatan.push('Hubungan tidak terbaca');
+ if(!sk)catatan.push('Status kawin tidak terbaca');
+ if(!agV)catatan.push('Agama tidak terbaca');
+ if(!pk)catatan.push('Pekerjaan tidak terbaca');
+ if(!pd)catatan.push('Pendidikan tidak terbaca');
+ return{nama,tl,tg,jk,hub,sk,ag:agV,pk,pd,catatan};
 }
 async function simpanKK(){
  const nkk=v('kk_nkk').trim(),al=v('kk_al').trim();
@@ -1133,7 +1281,8 @@ async function simpanKK(){
  if(!rows.length)return toast('Tidak ada warga yang dipilih');
  let ok=0;const gagal=[];
  for(const r of rows){try{await api('addPend',{row:r});ok++}catch(e){gagal.push(r.nama+': '+e.message)}}
- KK={stage:null,msg:'',hasil:[],nkk:'',alamat:'',err:''};
+ KK.thumbs.forEach(u=>{try{URL.revokeObjectURL(u)}catch(e){}});
+ KK={stage:null,msg:'',hasil:[],nkk:'',alamat:'',err:'',thumbs:[],rata:0,ada:0};
  await pull();render();
  toast(ok+' warga disimpan'+(gagal.length?', '+gagal.length+' dilewati':''));
  if(gagal.length)alert('Dilewati:\n'+gagal.join('\n'));

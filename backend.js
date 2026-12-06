@@ -659,7 +659,7 @@ const FBX_AKSI = {
     const upd = {
       nkk: String(x.nkk), hub: String(x.hub || ''), nama, tl: String(x.tl || ''), tg: String(x.tg || old.tg),
       jk: String(x.jk || old.jk), ay: String(x.ay || ''), ib: String(x.ib || ''), pk: String(x.pk || ''),
-      pd: String(x.pd || ''), al: String(x.al || ''), sk: String(x.sk || ''),
+      pd: String(x.pd || ''), ag: String(x.ag || ''), al: String(x.al || ''), sk: String(x.sk || ''),
       bn: Array.isArray(x.bn) && x.bn.length ? x.bn : ['Tidak ada']
     };
     await ref.update(upd);

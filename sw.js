@@ -1,7 +1,7 @@
 // Service worker SIDUK Desa: hanya menyimpan "cangkang" aplikasi (HTML, skrip, ikon).
 // Data warga TIDAK pernah disimpan di cache; data selalu diambil langsung dari Firebase.
 // Naikkan angka VERSI setiap kali index.html atau backend.js diganti, agar HP ikut memperbarui.
-const VERSI = 'siduk-v6-2';
+const VERSI = 'siduk-v6-5';
 const CANGKANG = ['./', './index.html', './backend.js', './firebase-config.js', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'];
 
